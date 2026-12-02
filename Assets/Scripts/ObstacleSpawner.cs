@@ -6,7 +6,7 @@ public class ObstacleSpawner : MonoBehaviour
 {
     [Header("References")] 
     public Store store;
-    public GameObject enemyCarPrefab;
+    public GameObject[] spawnableObstacles;
     public Transform spawnPoint;
 
     [Header("Customizable Lane Positions")]
@@ -29,9 +29,9 @@ public class ObstacleSpawner : MonoBehaviour
     
     public void SpawnEnemy()
     {
-        if (enemyCarPrefab == null || spawnPoint == null)
+        if (spawnPoint == null)
         {
-            Debug.LogWarning("Enemy prefab or SpawnPoint is missing!");
+            Debug.LogWarning("SpawnPoint is missing!");
             return;
         }
 
@@ -49,8 +49,17 @@ public class ObstacleSpawner : MonoBehaviour
     // Spawn at a specific lane if needed
     public void SpawnEnemyAtLane(int laneIndex)
     {
-        if (enemyCarPrefab == null || spawnPoint == null)
+        if (spawnableObstacles == null || spawnableObstacles.Length == 0)
+        {
+            Debug.LogWarning("No spawnable obstacles configured!");
             return;
+        }
+
+        if (spawnPoint == null)
+        {
+            Debug.LogWarning("SpawnPoint is missing!");
+            return;
+        }
 
         if (lanePositions == null ||
             laneIndex < 0 ||
@@ -60,12 +69,19 @@ public class ObstacleSpawner : MonoBehaviour
             return;
         }
 
+        GameObject obstaclePrefab = spawnableObstacles[Random.Range(0, spawnableObstacles.Length)];
+        if (obstaclePrefab == null)
+        {
+            Debug.LogWarning("The selected obstacle prefab is missing!");
+            return;
+        }
+
         Vector3 spawnPosition = spawnPoint.position;
 
         spawnPosition.x += lanePositions[laneIndex];
 
         Instantiate(
-            enemyCarPrefab,
+            obstaclePrefab,
             spawnPosition,
             spawnPoint.rotation
         );

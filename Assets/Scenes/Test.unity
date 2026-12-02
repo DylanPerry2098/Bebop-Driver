@@ -144,7 +144,7 @@ Transform:
   m_GameObject: {fileID: 113169134}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -11}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -293,7 +293,7 @@ Transform:
   m_GameObject: {fileID: 305566627}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 4.06, z: 0}
+  m_LocalPosition: {x: 0, y: 4.0599995, z: 2.6666667}
   m_LocalScale: {x: 0.25, y: 0.5, z: 0.6666667}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -369,7 +369,7 @@ Camera:
   m_ShutterSpeed: 0.005
   m_Aperture: 16
   m_FocusDistance: 10
-  m_FocalLength: 50
+  m_FocalLength: 17.137775
   m_BladeCount: 5
   m_Curvature: {x: 2, y: 11}
   m_BarrelClipping: 0.25
@@ -384,9 +384,9 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 70.00001
   orthographic: 1
-  orthographic size: 5
+  orthographic size: 4.84
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -652,7 +652,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0.75, z: 0}
-  m_LocalScale: {x: 0.75, y: 1, z: 1}
+  m_LocalScale: {x: 2.2, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -764,8 +764,8 @@ Transform:
   m_GameObject: {fileID: 935318833}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.26111, y: 0.695, z: -3.29}
-  m_LocalScale: {x: 16.428, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 0.5, z: -4.25}
+  m_LocalScale: {x: 16, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -844,8 +844,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CarController
   inputHandler: {fileID: 0}
   speed: 5
-  moveSpeed: 7
-  laneDistance: 2
+  moveSpeed: 9
+  laneDistance: 2.4
   maxLane: 3
 --- !u!65 &990734442
 BoxCollider:
@@ -934,7 +934,7 @@ Transform:
   m_GameObject: {fileID: 990734439}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.5, z: 0}
+  m_LocalPosition: {x: 0, y: 1.5, z: -4}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1067,7 +1067,7 @@ GameObject:
   - component: {fileID: 1740521608}
   - component: {fileID: 1740521607}
   m_Layer: 0
-  m_Name: CarSpawner
+  m_Name: ObstacleSpawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1086,12 +1086,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleSpawner
   store: {fileID: 0}
-  enemyCarPrefab: {fileID: 1455178944508766359, guid: 530f6051c3e8f3c4d887e4131366ac4e, type: 3}
+  spawnableObstacles:
+  - {fileID: 1455178944508766359, guid: 530f6051c3e8f3c4d887e4131366ac4e, type: 3}
+  - {fileID: 1455178944508766359, guid: 70aa95a4692995a4d8d4fae54639be07, type: 3}
   spawnPoint: {fileID: 113169135}
   lanePositions:
-  - -2
+  - -2.4
   - 0
-  - 2
+  - 2.4
   randomizeLane: 1
 --- !u!4 &1740521608
 Transform:
@@ -1331,6 +1333,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Metronome
   store: {fileID: 2085356774}
+  margin: 300
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
