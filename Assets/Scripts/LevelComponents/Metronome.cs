@@ -7,17 +7,28 @@ public class Metronome : MonoBehaviour
     public Store store;
     // Events
     // Central to Conducting.
-    private float beatsPerMinute; // Beats per minute of song
+    private float bpm; // Beats per minute of song
     private float beatDurationMs; // Time duration of beat, calculated from BPM
-    private float offset = 0.2f; // Offsets mp3 metadata to play on time. Positive values must me minused
+    private float offset; // Offsets mp3 metadata to play on time. Positive values must me minused
     private float songPosition; // Keeps EVERYTHING in sync // Set from corresponding variable on Audio Object
+
+    private float songDurationMs;
     
     private int lastBeat = 0;
     private float nextBeatPosition;
     private int activeBeat = -1; // The current beat. Value is current beat if valid, -1 if otherwise
+    
     private float margin = 300f; // Margin of error in milliseconds
+    
     private float activeBeatStartPos;
     private float activeBeatEndPos;
+
+    private enum QuarterNote
+    {
+      First = 1, Second = 2, Third = 3, Fourth = 4
+    }
+    private float quarterNoteDurationMs;
+    private QuarterNote currentQuarterNote;
 
     private void Awake()
     {
@@ -25,15 +36,21 @@ public class Metronome : MonoBehaviour
         Store.updateLevel += UpdateMetronome;
     }
 
-    private void StartMetronome(int beatsPerMinute)
+    private void StartMetronome(int bpm, int duration, float offset)
     {
-        this.beatsPerMinute = beatsPerMinute;
-        beatDurationMs = (60f / beatsPerMinute) * 1000f;
+        this.bpm = bpm;
+        songDurationMs = duration * 1000f;
+        this.offset = offset;
+        
+        beatDurationMs = (60f / bpm) * 1000f;
         nextBeatPosition = beatDurationMs;
         
         activeBeat = -1;
         activeBeatStartPos = nextBeatPosition - margin;
         activeBeatEndPos = nextBeatPosition + margin;
+        
+        quarterNoteDurationMs = beatDurationMs / 4f;
+        currentQuarterNote = QuarterNote.Fourth;
     }
 
     private void UpdateMetronome()
@@ -56,26 +73,48 @@ public class Metronome : MonoBehaviour
             {
                 return;
             }
+            currentQuarterNote = QuarterNote.Fourth;
+            store.IndicateQuarterNote( (int) currentQuarterNote);
+            
             activeBeat = lastBeat;
             store.ValidActiveBeat(activeBeat);
         }
         else
         {
+            DetermineQuarterNote();   
+            // set active beat to invalid
             if (activeBeat == -1)
             {
                 return;
             }
+            
             activeBeat = -1;
             store.InvalidActiveBeat();
         }
         // Debug.Log(activeBeat);
     }
 
-    public void StopMetronome()
+    private void DetermineQuarterNote()
     {
-        // Stop the level
-        // Called when GameManager emits end level event (thru store)
-        // Stops the count
+        float secondQuarterPosition =  nextBeatPosition - (2 * quarterNoteDurationMs);
+        float thirdQuarterPosition = nextBeatPosition - (1 * quarterNoteDurationMs);
+        float fourthQuarterPosition =  nextBeatPosition;
+        
+        if (currentQuarterNote != QuarterNote.First && (songPosition < secondQuarterPosition))
+        {
+            currentQuarterNote = QuarterNote.First;
+            store.IndicateQuarterNote( (int) currentQuarterNote);
+        } 
+        else if (currentQuarterNote != QuarterNote.Second && (songPosition < thirdQuarterPosition))
+        {
+            currentQuarterNote = QuarterNote.Second;
+            store.IndicateQuarterNote( (int) currentQuarterNote);
+        }
+        else if (currentQuarterNote !=  QuarterNote.Third && songPosition < fourthQuarterPosition)
+        {
+            currentQuarterNote = QuarterNote.Third;
+            store.IndicateQuarterNote( (int) currentQuarterNote);
+        }
     }
     
 

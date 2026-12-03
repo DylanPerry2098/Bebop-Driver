@@ -6,7 +6,6 @@ public class SongManager : MonoBehaviour
 {
     public Store store;
     public AudioSource music;
-    public int beatsPerMinute;
     // Variable for level data
 
     private void Awake()
@@ -22,8 +21,7 @@ public class SongManager : MonoBehaviour
         // Give track to music player (thru store)
         // Give bpm to metronome (thru store)
         // Give level data to composer (thru store)
-        store.StartLevel(music, beatsPerMinute); // one more parameter for level data
-        
+        store.StartLevel(music); // one more parameter for level data
     }
 
     private void Update()

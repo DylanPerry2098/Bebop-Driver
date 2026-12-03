@@ -24,7 +24,7 @@ public class ObstacleSpawner : MonoBehaviour
 
     public void OnValidActiveBeat()
     {
-        SpawnEnemy();
+        // SpawnEnemy(); // Disabled for the composer
     }
     
     public void SpawnEnemy()

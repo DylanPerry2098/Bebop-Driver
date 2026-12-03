@@ -1,0 +1,11 @@
+{
+  "title": "Hardware Store",
+  "artist": "'Weird Al' Yankovic",
+  "path": "Assets/Audio/HardwareStore.mp3",
+  "bpm": 126,
+  "length": 224,
+  "offset": 0.2,
+  "chart": {
+    "1": [0, 1, 0]
+  }
+}
