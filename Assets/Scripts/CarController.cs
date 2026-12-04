@@ -59,10 +59,10 @@ public class CarController : MonoBehaviour
     void ChangeLane(int input)
     {
         // Either this should be handled by the Judge class, or there should be a better way of changing lanes.
-        if (!CanChangeLane(input))
-        {
-            return;
-        }
+        // if (!CanChangeLane(input))
+        // {
+        //     return;
+        // }
         // Player input
         currentLane += input;
 

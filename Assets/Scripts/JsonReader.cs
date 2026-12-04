@@ -21,7 +21,7 @@ public class JsonReader: MonoBehaviour
         public int duration;
         public float offset;
         public List<KeyValuePair> chartList;
-        public Dictionary<int, int[]> chart;
+        [HideInInspector] public Dictionary<int, int[]> chart;
     }
     
     public LevelData ImportLevelData(TextAsset jsonText)
