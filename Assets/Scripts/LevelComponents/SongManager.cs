@@ -9,9 +9,14 @@ public class SongManager : MonoBehaviour
     public int beatsPerMinute;
     // Variable for level data
 
-    private void Awake()
+    private void OnEnable()
     {
         Store.musicEnded += EndLevel;
+    }
+
+    private void OnDisable()
+    {
+        Store.musicEnded -= EndLevel;
     }
 
     private void Start()

@@ -4,6 +4,7 @@ using TMPro;
 public class ScoreManager : MonoBehaviour
 {
     public static ScoreManager instance;
+    public GameManager gameManager;
     public Store store;
     public int testScore = 0;
     public static int score = 0;
@@ -21,15 +22,33 @@ public class ScoreManager : MonoBehaviour
 
     private void Awake()
     {
-        Store.successEvent += OnSlideInputEvent;
-        if (instance == null)
-        {
-            instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else
+        if (instance != null && instance != this)
         {
             Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
+        transform.SetParent(null);
+        DontDestroyOnLoad(gameObject);
+    }
+
+    private void OnEnable()
+    {
+        if (instance == this)
+            Store.successEvent += OnSlideInputEvent;
+    }
+
+    private void OnDisable()
+    {
+        Store.successEvent -= OnSlideInputEvent;
+    }
+
+    private void OnDestroy()
+    {
+        if (instance == this)
+        {
+            instance = null;
         }
     }
 
@@ -50,11 +69,25 @@ public class ScoreManager : MonoBehaviour
         UpdateScore();
     }
 
+    public void ResetScore()
+    {
+        score = Mathf.Max(0, testScore);
+        UpdateScore();
+    }
+
     public void DecreaseScore()
     {
         score = Mathf.Max(0, score - 1);
         Debug.Log("New Score: " + score);
         UpdateScore();
+
+        if (gameManager == null)
+        {
+            Debug.LogError("GameManager is not assigned in the ScoreManager Inspector.", this);
+            return;
+        }
+
+        gameManager.RegisterObstacleHit();
     }
 
     public void UpdateScore()

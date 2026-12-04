@@ -15,14 +15,20 @@ public class Metronome : MonoBehaviour
     private int lastBeat = 0;
     private float nextBeatPosition;
     private int activeBeat = -1; // The current beat. Value is current beat if valid, -1 if otherwise
-    private float margin = 200f; // Margin of error in milliseconds
+    public float margin = 200f; // Margin of error in milliseconds
     private float activeBeatStartPos;
     private float activeBeatEndPos;
 
-    private void Awake()
+    private void OnEnable()
     {
         Store.startMetronome += StartMetronome;
         Store.updateLevel += UpdateMetronome;
+    }
+
+    private void OnDisable()
+    {
+        Store.startMetronome -= StartMetronome;
+        Store.updateLevel -= UpdateMetronome;
     }
 
     private void StartMetronome(int beatsPerMinute)

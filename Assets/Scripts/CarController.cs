@@ -15,7 +15,7 @@ public class CarController : MonoBehaviour
     private bool isLerping = false;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Awake()
+    void OnEnable()
     {
         // This will be changed to include the judge's input
         // Beat has to be approved by judge, event to change lane sent out
@@ -23,17 +23,27 @@ public class CarController : MonoBehaviour
         // Store.slideInputEvent += ChangeLane; // Debug
     }
 
+    void OnDisable()
+    {
+        Store.changeLaneEvent -= ChangeLane;
+    }
+
+    public bool CanChangeLane(int input)
+    {
+        int targetLane = currentLane + input;
+        return !isLerping && targetLane >= 0 && targetLane < maxLane;
+    }
+
     // Called by Store event
     void ChangeLane(int input)
     {
         // Either this should be handled by the Judge class, or there should be a better way of changing lanes.
-        if (isLerping)
+        if (!CanChangeLane(input))
         {
             return;
         }
         // Player input
         currentLane += input;
-        currentLane = Mathf.Clamp(currentLane, 0, maxLane - 1);
 
         float targetX = (currentLane - 1) * laneDistance;
         

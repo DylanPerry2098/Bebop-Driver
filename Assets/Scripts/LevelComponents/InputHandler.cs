@@ -7,9 +7,14 @@ public class InputHandler : MonoBehaviour
     // NEED TO ADD INPUT BUFFERING TO THIS GAME
     public Store store;
 
-    private void Awake()
+    private void OnEnable()
     {
         Store.updateLevel += GetInput;
+    }
+
+    private void OnDisable()
+    {
+        Store.updateLevel -= GetInput;
     }
     
     public void GetInput()

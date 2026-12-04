@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class StartPauseMenu : MonoBehaviour
+public class GameMenu : MonoBehaviour
 {
     public GameObject pauseMenu;
 
