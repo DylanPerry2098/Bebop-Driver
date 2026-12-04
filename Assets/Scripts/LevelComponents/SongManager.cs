@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
 
-// Coordinates all the components (through store)
+/// Coordinates all the rhythm components
+/// Including but not limited to: Composer, 
 public class SongManager : MonoBehaviour
 {
     public Store store;

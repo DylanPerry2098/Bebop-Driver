@@ -1,21 +1,32 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
-// Determines which inputs are valid
+/// Determines if the player's input is valid given the active beat, and the ability to change to the desired lane.
+/// Calls Store.EmitSuccess if all tests pass, and Store.EmitFail if not.
 public class Judge : MonoBehaviour
 {
+    [Header("Dependencies")]
     public Store store;
-    public CarController carController;
+
+    public CarController car;
     private int lastScoredBeat = -1;
+    private bool _canChangeLane = false;
 
     private void OnEnable()
     {
         Store.slideInputEvent += OnSlideInputEvent;
+        Store.CanChangeLane += OnCanChangeLane;
     }
 
     private void OnSlideInputEvent(int input)
     {
         VerifyInput(input);
+    }
+
+    private void OnCanChangeLane(bool canChangeLane)
+    {
+        _canChangeLane = canChangeLane;
     }
 
     private void OnDisable()
@@ -32,8 +43,8 @@ public class Judge : MonoBehaviour
             store.EmitFail();
             return;
         }
-
-        if (!carController.CanChangeLane(input))
+        // Debug.Log();
+        if (!_canChangeLane)
             return;
 
         if (activeBeat == lastScoredBeat)
@@ -41,11 +52,6 @@ public class Judge : MonoBehaviour
 
         lastScoredBeat = activeBeat;
         store.EmitSuccess();
-    }
-
-    private void OnEndLevel()
-    {
-        
     }
 
     // Waits for next input

@@ -32,11 +32,11 @@ public class Composer : MonoBehaviour
         int activeBeat = store.GetActiveBeat();
         if (!_chart.ContainsKey(activeBeat))
         {
-            Debug.Log("Composer does not have beat #" + activeBeat);
+            // Debug.Log("Composer does not have beat #" + activeBeat);
             // store.SpawnNpcCars(new int[3] {UnityEngine.Random.Range(-1, 2), UnityEngine.Random.Range(-1, 2), UnityEngine.Random.Range(-1, 2)}); // Fake Extra Charting, remove immediately after playtesting
             return;
         }
-        Debug.Log("Activating beat #" + activeBeat);
+        // Debug.Log("Activating beat #" + activeBeat);
         store.SpawnNpcCars(_chart[activeBeat]);
     }
 

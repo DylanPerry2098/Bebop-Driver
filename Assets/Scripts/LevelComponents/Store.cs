@@ -1,6 +1,10 @@
 using System;
 using UnityEngine;
 
+/// <summary>
+/// Central data and event store for rhythm game components.
+/// Stores various events to be emitted when other class call Store functions.
+/// </summary>
 public class Store : MonoBehaviour
 {
     // Events (definitely not finished)
@@ -37,14 +41,17 @@ public class Store : MonoBehaviour
     // Other
     public static event Action pauseGame;
     public static event Action resumeGame;
+    public static event Action<bool> CanChangeLane;
     
     
     // Variables
     private int input = 0;
     private float songPosition;
     
-    private int lastBeat;
     private int activeBeat;
+    private int lastBeat;
+
+    [HideInInspector] private bool _canChangeLane = false;
 
     // Composer data
     private string title;
@@ -108,8 +115,6 @@ public class Store : MonoBehaviour
         musicEnded?.Invoke();
     }
     
-    //
-    
     // Metronome
     public void UpdateLastBeat(int lastBeat)
     {
@@ -169,4 +174,9 @@ public class Store : MonoBehaviour
         resumeGame?.Invoke();
     }
     
+    public void SetCanChangeLane(bool canChangeLane)
+    {
+        _canChangeLane = canChangeLane;
+        CanChangeLane?.Invoke(canChangeLane);
+    }
 }

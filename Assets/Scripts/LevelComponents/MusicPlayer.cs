@@ -5,7 +5,7 @@ public class MusicPlayer : MonoBehaviour
 {
     // Variable for holding audio file with 
     public Store store;
-    private AudioSource _music;
+    private AudioSource _musicAs;
     private bool hasEnded;
 
     private void OnEnable()
@@ -25,9 +25,9 @@ public class MusicPlayer : MonoBehaviour
 
     private void StartMusicPlayer(AudioSource music)
     {
-        _music = music;
+        _musicAs = music;
         hasEnded = false;
-        _music.Play();
+        _musicAs.Play();
        
     }
 
@@ -38,11 +38,11 @@ public class MusicPlayer : MonoBehaviour
 
     private void UpdateSongPosition()
     {
-        float songPosition = _music.time * 1000f;
+        float songPosition = _musicAs.time * 1000f;
         store.UpdateSongPosition(songPosition);
 
         // // Ends the level when the music stops playing
-        if (!_music.isPlaying && !hasEnded)
+        if (!_musicAs.isPlaying && !hasEnded)
         {
             EndMusic();
         }
@@ -53,13 +53,13 @@ public class MusicPlayer : MonoBehaviour
         if (hasEnded)
             return;
 
-        if (_music == null)
+        if (_musicAs == null)
         {
             Debug.LogError("Cannot end the song before music has started.", this);
             return;
         }
 
-        _music.Stop();
+        _musicAs.Stop();
         EndMusic();
     }
 
@@ -77,12 +77,12 @@ public class MusicPlayer : MonoBehaviour
 
     private void OnPauseGame()
     {
-        _music.Pause();
+        _musicAs.Pause();
     }
 
     private void OnResumeGame()
     {
-        _music.Play();
+        _musicAs.Play();
     }
     
 }

@@ -4,12 +4,18 @@ using UnityEngine;
 
 public class CarController : MonoBehaviour
 {
+    [Header("Dependencies")]
+    public Store store;
     public InputHandler inputHandler;
+    [Header("Speed")]
     public float speed = 5f;
     public float moveSpeed = 3f;
+    [Header("Distance")]
     public float laneDistance = 2f;
+    [Header("Lane")]
     public int maxLane = 2;
     private int currentLane = 1;
+    
     private float timeElapsed;
 
     private bool isLerping = false;
@@ -19,8 +25,19 @@ public class CarController : MonoBehaviour
     {
         // This will be changed to include the judge's input
         // Beat has to be approved by judge, event to change lane sent out
-        Store.changeLaneEvent += OnChangeLaneEvent; 
+        Store.changeLaneEvent += OnChangeLaneEvent;
+        Store.slideInputEvent += OnSlideInputEvent;
         // Store.slideInputEvent += ChangeLane; // Debug
+    }
+    
+    void OnChangeLaneEvent(int input)
+    {
+        ChangeLane(input);
+    }
+
+    void OnSlideInputEvent(int input)
+    {
+        CanChangeLane(input);
     }
 
     void OnDisable()
@@ -31,13 +48,12 @@ public class CarController : MonoBehaviour
     public bool CanChangeLane(int input)
     {
         int targetLane = currentLane + input;
-        return !isLerping && targetLane >= 0 && targetLane < maxLane;
+        bool canChangeLane = !isLerping && targetLane >= 0 && targetLane < maxLane; ;
+        store.SetCanChangeLane(canChangeLane);
+        return canChangeLane;
     }
     
-    void OnChangeLaneEvent(int input)
-    {
-        ChangeLane(input);
-    }
+    
 
     // Called by Store event
     void ChangeLane(int input)
