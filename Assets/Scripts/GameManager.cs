@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
     [Min(0)]
     public int obstacleHitLimit = 5;
     public string mainMenuSceneName = "MainMenu";
+    public string nextLevelSceneName;
 
     private int obstaclesHit;
     private bool endScreenScheduled;
@@ -117,6 +118,15 @@ public class GameManager : MonoBehaviour
         resultScreenShown = true;
         endScreenText.text = won ? "YOU WIN!" : "YOU LOSE!";
         endScreen.SetActive(true);
+        if (musicPlayer == null)
+        {
+            Debug.LogError("Assign the MusicPlayer in the Inspector.", this);
+        }
+        else
+        {
+            musicPlayer.EndSong();
+        }
+
         Time.timeScale = 0f;
     }
 
@@ -132,6 +142,18 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         ResetScore();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void LoadNextLevel()
+    {
+        if (string.IsNullOrWhiteSpace(nextLevelSceneName))
+        {
+            Debug.LogError("Set the next level scene name in the Inspector.", this);
+            return;
+        }
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(nextLevelSceneName);
     }
 
     private void ResetScore()
