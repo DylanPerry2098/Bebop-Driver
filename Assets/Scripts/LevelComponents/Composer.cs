@@ -17,10 +17,16 @@ public class Composer : MonoBehaviour
     
     private Dictionary<int, int[]> _chart;
 
-    private void Awake()
+    private void OnEnable()
     {
         Store.startComposer += StartComposer;
         Store.validActiveBeatEvent += OnValidActiveBeatEvent;
+    }
+
+    private void OnDisable()
+    {
+        Store.startComposer -= StartComposer;
+        Store.validActiveBeatEvent -= OnValidActiveBeatEvent;
     }
 
     private void StartComposer()

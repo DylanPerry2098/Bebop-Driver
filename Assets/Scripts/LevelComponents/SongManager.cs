@@ -23,6 +23,8 @@ public class SongManager : MonoBehaviour
     private void OnDisable()
     {
         Store.musicEnded -= EndLevel;
+        Store.pauseGame -= OnPauseGame;
+        Store.resumeGame -= OnResumeGame;
     }
 
     private void Start()
@@ -47,7 +49,6 @@ public class SongManager : MonoBehaviour
     {
         // Stop the level
         store.EndLevel();
-        Time.timeScale = 0; // To stop the updating
         
         // Compute player's final score
         // Show it to the player through a pause screen

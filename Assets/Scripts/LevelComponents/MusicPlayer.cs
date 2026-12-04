@@ -21,7 +21,9 @@ public class MusicPlayer : MonoBehaviour
     private void OnDisable()
     {
         Store.startMusicPlayer -= StartMusicPlayer;
-        Store.updateLevel -= UpdateSongPosition;
+        Store.updateLevel -= OnUpdateLevel;
+        Store.pauseGame -= OnPauseGame;
+        Store.resumeGame -= OnResumeGame;
     }
 
     private void StartMusicPlayer(AudioSource music)
@@ -39,6 +41,9 @@ public class MusicPlayer : MonoBehaviour
 
     private void UpdateSongPosition()
     {
+        if (_musicAs == null)
+            return;
+
         float songPosition = _musicAs.time * 1000f;
         store.UpdateSongPosition(songPosition);
 
