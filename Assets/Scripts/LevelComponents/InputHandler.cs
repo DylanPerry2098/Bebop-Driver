@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 public class InputHandler : MonoBehaviour
 {
-    // NEED TO ADD INPUT BUFFERING TO THIS GAME
+    [Header("Dependencies")]
     public Store store;
 
     private void OnEnable()

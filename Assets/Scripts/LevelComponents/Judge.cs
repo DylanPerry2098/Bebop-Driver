@@ -8,8 +8,7 @@ public class Judge : MonoBehaviour
 {
     [Header("Dependencies")]
     public Store store;
-
-    public CarController car;
+    
     private int lastScoredBeat = -1;
     private bool _canChangeLane = false;
 

@@ -4,6 +4,7 @@ using UnityEngine;
 public class MusicPlayer : MonoBehaviour
 {
     // Variable for holding audio file with 
+    [Header("Dependencies")]
     public Store store;
     private AudioSource _musicAs;
     private bool hasEnded;

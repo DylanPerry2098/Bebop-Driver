@@ -1,8 +1,12 @@
 using System;
 using UnityEngine;
 
-/// Coordinates all the rhythm components
-/// Including but not limited to: Composer, 
+/// <summary>
+/// Coordinates all the rhythm components via the <see cref="Store"/> class.
+/// These include but are not limited to: <see cref="InputHandler"/>, <see cref="Composer"/>, <see cref="Judge"/>,
+/// <see cref="Metronome"/>, and <see cref="MusicPlayer"/>.
+/// Collectively calls all component's custom start and update functions.
+/// </summary>
 public class SongManager : MonoBehaviour
 {
     public Store store;

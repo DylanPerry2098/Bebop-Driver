@@ -4,6 +4,7 @@ using UnityEngine;
 // Counts the beats
 public class Metronome : MonoBehaviour
 {
+    [Header("Dependencies")]
     public Store store;
     // Events
     // Central to Conducting.

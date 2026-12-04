@@ -9,7 +9,9 @@ using Random = UnityEngine.Random;
 // Writes a document saying which buttons must be pressed at which time
 public class Composer : MonoBehaviour
 {
+    [Header("Dependencies")]
     public Store store;
+    [Header("Json")]
     public JsonReader jsonReader;
     public TextAsset jsonFile;
     
