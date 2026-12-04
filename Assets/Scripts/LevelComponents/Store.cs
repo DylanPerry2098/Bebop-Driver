@@ -75,7 +75,7 @@ public class Store : MonoBehaviour
 
     public void MusicEnded()
     {
-        
+        musicEnded?.Invoke();
     }
     
     // Metronome

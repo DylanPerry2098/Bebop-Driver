@@ -8,9 +8,14 @@ public class Judge : MonoBehaviour
     public CarController carController;
     private int lastScoredBeat = -1;
 
-    private void Awake()
+    private void OnEnable()
     {
         Store.slideInputEvent += VerifyInput;
+    }
+
+    private void OnDisable()
+    {
+        Store.slideInputEvent -= VerifyInput;
     }
     
     private void VerifyInput(int input)

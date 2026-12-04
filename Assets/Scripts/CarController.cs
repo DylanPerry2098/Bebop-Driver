@@ -15,12 +15,17 @@ public class CarController : MonoBehaviour
     private bool isLerping = false;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Awake()
+    void OnEnable()
     {
         // This will be changed to include the judge's input
         // Beat has to be approved by judge, event to change lane sent out
         Store.changeLaneEvent += ChangeLane; 
         // Store.slideInputEvent += ChangeLane; // Debug
+    }
+
+    void OnDisable()
+    {
+        Store.changeLaneEvent -= ChangeLane;
     }
 
     public bool CanChangeLane(int input)

@@ -19,10 +19,16 @@ public class Metronome : MonoBehaviour
     private float activeBeatStartPos;
     private float activeBeatEndPos;
 
-    private void Awake()
+    private void OnEnable()
     {
         Store.startMetronome += StartMetronome;
         Store.updateLevel += UpdateMetronome;
+    }
+
+    private void OnDisable()
+    {
+        Store.startMetronome -= StartMetronome;
+        Store.updateLevel -= UpdateMetronome;
     }
 
     private void StartMetronome(int beatsPerMinute)
