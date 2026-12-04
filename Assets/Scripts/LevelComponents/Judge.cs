@@ -36,7 +36,7 @@ public class Judge : MonoBehaviour
     private void VerifyInput(int input)
     {
         int activeBeat = store.GetActiveBeat();
-
+        
         if (activeBeat == -1)
         {
             store.EmitFail();
@@ -48,7 +48,7 @@ public class Judge : MonoBehaviour
 
         if (activeBeat == lastScoredBeat)
             return;
-
+        
         lastScoredBeat = activeBeat;
         store.EmitSuccess();
     }
