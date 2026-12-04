@@ -1254,6 +1254,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Judge
   store: {fileID: 2085356774}
+  carController: {fileID: 990734441}
 --- !u!114 &2085356770
 MonoBehaviour:
   m_ObjectHideFlags: 0

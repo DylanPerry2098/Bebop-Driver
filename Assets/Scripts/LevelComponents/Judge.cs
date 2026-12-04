@@ -5,6 +5,8 @@ using UnityEngine;
 public class Judge : MonoBehaviour
 {
     public Store store;
+    public CarController carController;
+    private int lastScoredBeat = -1;
 
     private void Awake()
     {
@@ -13,14 +15,22 @@ public class Judge : MonoBehaviour
     
     private void VerifyInput(int input)
     {
-        if (store.GetActiveBeat() == -1)
+        int activeBeat = store.GetActiveBeat();
+
+        if (activeBeat == -1)
         {
             store.EmitFail();
+            return;
         }
-        else
-        {
-            store.EmitSuccess();
-        }
+
+        if (!carController.CanChangeLane(input))
+            return;
+
+        if (activeBeat == lastScoredBeat)
+            return;
+
+        lastScoredBeat = activeBeat;
+        store.EmitSuccess();
     }
 
     private void OnEndLevel()

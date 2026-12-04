@@ -23,17 +23,22 @@ public class CarController : MonoBehaviour
         // Store.slideInputEvent += ChangeLane; // Debug
     }
 
+    public bool CanChangeLane(int input)
+    {
+        int targetLane = currentLane + input;
+        return !isLerping && targetLane >= 0 && targetLane < maxLane;
+    }
+
     // Called by Store event
     void ChangeLane(int input)
     {
         // Either this should be handled by the Judge class, or there should be a better way of changing lanes.
-        if (isLerping)
+        if (!CanChangeLane(input))
         {
             return;
         }
         // Player input
         currentLane += input;
-        currentLane = Mathf.Clamp(currentLane, 0, maxLane - 1);
 
         float targetX = (currentLane - 1) * laneDistance;
         
