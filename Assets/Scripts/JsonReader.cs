@@ -5,7 +5,14 @@ using UnityEngine;
 public class JsonReader: MonoBehaviour
 {
     [System.Serializable]
-    public class LevelData
+    public class KeyValuePair
+    {
+        public int key;
+        public int[] value;
+    }
+    
+    [System.Serializable]
+    public struct LevelData
     {
         public String title;
         public String artist;
@@ -13,13 +20,20 @@ public class JsonReader: MonoBehaviour
         public int bpm;
         public int duration;
         public float offset;
-        public Dictionary<String, int[]> chart;
+        public List<KeyValuePair> chartList;
+        public Dictionary<int, int[]> chart;
     }
     
     public LevelData ImportLevelData(TextAsset jsonText)
     {
         LevelData levelData = new LevelData();
         levelData = JsonUtility.FromJson<LevelData>(jsonText.text);
+        levelData.chart = new Dictionary<int, int[]>();
+        
+        foreach (KeyValuePair chartItem in levelData.chartList)
+        {
+            levelData.chart[chartItem.key] = chartItem.value;
+        }
         return levelData;
     }
 }

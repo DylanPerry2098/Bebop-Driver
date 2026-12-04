@@ -28,6 +28,7 @@ public class Store : MonoBehaviour
 
     public static event Action<int> changeLaneEvent;
     // Composer
+    public static event Action<int[]> SpawnCars;
     
     // Judge
     public static event Action successEvent;
@@ -84,6 +85,11 @@ public class Store : MonoBehaviour
         bpm = levelData.bpm;
         duration = levelData.duration;
         offset = levelData.offset;
+    }
+
+    public void SpawnNpcCars(int[] carArray)
+    {
+        SpawnCars?.Invoke(carArray);
     }
     
     // Music Player

@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using UnityEditor.TerrainTools;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
 
 // Writes a document saying which buttons must be pressed at which time
 public class Composer : MonoBehaviour
@@ -11,7 +13,7 @@ public class Composer : MonoBehaviour
     public JsonReader jsonReader;
     public TextAsset jsonFile;
     
-    private Dictionary<String, int[]> chart;
+    private Dictionary<int, int[]> _chart;
 
     private void Awake()
     {
@@ -27,14 +29,22 @@ public class Composer : MonoBehaviour
 
     private void OnValidActiveBeatEvent()
     {
-        
+        int activeBeat = store.GetActiveBeat();
+        if (!_chart.ContainsKey(activeBeat))
+        {
+            Debug.Log("Composer does not have beat #" + activeBeat);
+            // store.SpawnNpcCars(new int[3] {UnityEngine.Random.Range(-1, 2), UnityEngine.Random.Range(-1, 2), UnityEngine.Random.Range(-1, 2)}); // Fake Extra Charting, remove immediately after playtesting
+            return;
+        }
+        Debug.Log("Activating beat #" + activeBeat);
+        store.SpawnNpcCars(_chart[activeBeat]);
     }
 
     private void ImportLevelData()
     {
         JsonReader.LevelData levelData = jsonReader.ImportLevelData(jsonFile);
         store.InitalizeMusicComponents(levelData);
-        chart = levelData.chart;
+        _chart = levelData.chart;
     }
 
     // What is the next button to press on which beat?

@@ -19,12 +19,14 @@ public class ObstacleSpawner : MonoBehaviour
     // Call this from your beat detection script
     private void Awake()
     {
-        Store.validActiveBeatEvent += OnValidActiveBeat;
+        Store.SpawnCars += OnSpawnCars;
     }
 
-    public void OnValidActiveBeat()
+    public void OnSpawnCars(int[] carArray)
     {
-        // SpawnEnemy(); // Disabled for the composer
+        if (carArray[0] == 1) {SpawnEnemyAtLane(0);}
+        if (carArray[1] == 1) {SpawnEnemyAtLane(1);}
+        if (carArray[2] == 1) {SpawnEnemyAtLane(2);}
     }
     
     public void SpawnEnemy()

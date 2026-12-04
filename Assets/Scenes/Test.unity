@@ -1491,13 +1491,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Composer
   store: {fileID: 2085356774}
-  reader: {fileID: 0}
-  textJson: {fileID: 4900000, guid: 4c7e05a65d0d4b1b808ce0dc7c57cc39, type: 3}
-  title: 
-  artist: 
-  bpm: 0
-  length: 0
-  offset: 0
+  jsonReader: {fileID: 2085356776}
+  jsonFile: {fileID: 4900000, guid: 4c7e05a65d0d4b1b808ce0dc7c57cc39, type: 3}
 --- !u!114 &2085356771
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1538,7 +1533,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SongManager
   store: {fileID: 2085356774}
   music: {fileID: 305566632}
-  beatsPerMinute: 126
 --- !u!114 &2085356774
 MonoBehaviour:
   m_ObjectHideFlags: 0
