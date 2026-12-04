@@ -8,6 +8,7 @@ public class MainMenuController : MonoBehaviour
     public GameObject howToPlayPanel;
     public GameObject settingsPanel;
     public GameObject creditsPanel;
+    public string firstLevel;
 
     public Slider volumeSlider;
     public TMP_Text volumePercentage;
@@ -26,7 +27,7 @@ public class MainMenuController : MonoBehaviour
 
     public void StartGame()
     {
-        SceneManager.LoadScene("Test");
+        SceneManager.LoadScene(firstLevel);
     }
 
     public void OpenHowToPlay()
