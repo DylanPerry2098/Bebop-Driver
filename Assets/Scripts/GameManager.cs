@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     public MusicPlayer musicPlayer;
     [Min(0)]
     public int obstacleHitLimit = 5;
+    public int endScore = 10;
     public string mainMenuSceneName = "MainMenu";
     public string nextLevelSceneName;
 
@@ -83,7 +84,7 @@ public class GameManager : MonoBehaviour
 
     public void EndScreen()
     {
-        ShowResultScreen(ScoreManager.score > 10);
+        ShowResultScreen(ScoreManager.score > endScore);
     }
 
     public void RegisterObstacleHit()

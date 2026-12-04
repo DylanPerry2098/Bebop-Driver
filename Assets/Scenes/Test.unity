@@ -197,6 +197,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Menu
       objectReference: {fileID: 0}
+    - target: {fileID: 2487596369353387687, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2487596369353387687, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -50
+      objectReference: {fileID: 0}
     - target: {fileID: 3993270857157756317, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -300,6 +308,22 @@ PrefabInstance:
     - target: {fileID: 5282753085309571869, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5326659618422107711, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
+      propertyPath: m_text
+      value: 'EndScore > 20 = Win
+
+        Hit > 30 = Lose
+
+'
+      objectReference: {fileID: 0}
+    - target: {fileID: 5326659618422107711, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
+      propertyPath: m_fontSize
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 5326659618422107711, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 5612880616908787420, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
       propertyPath: m_AnchorMax.y
@@ -412,6 +436,7 @@ MonoBehaviour:
   obstaclesHitText: {fileID: 107566472}
   musicPlayer: {fileID: 2085356772}
   obstacleHitLimit: 30
+  endScore: 20
   mainMenuSceneName: MainMenu
   nextLevelSceneName: Level_2
 --- !u!1 &784741150
