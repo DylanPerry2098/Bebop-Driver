@@ -16,7 +16,6 @@ public class BeatIndicator : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
-        _material = GetComponent<Renderer>().material;
     }
 
     private void OnEnable()

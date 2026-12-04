@@ -24,7 +24,7 @@ public class ObstacleSpawner : MonoBehaviour
 
     private void OnDisable()
     {
-        Store.validActiveBeatEvent -= OnValidActiveBeat;
+        Store.SpawnCars -= OnSpawnCars;
     }
 
     public void OnSpawnCars(int[] carArray)

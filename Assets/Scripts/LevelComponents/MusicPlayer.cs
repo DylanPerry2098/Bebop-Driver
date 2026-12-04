@@ -42,11 +42,10 @@ public class MusicPlayer : MonoBehaviour
         store.UpdateSongPosition(songPosition);
 
         // // Ends the level when the music stops playing
-        // if (!_music.isPlaying && !hasEnded)
-        // {
-        //     EndMusic();
-        // }
-        EndSong();
+        if (!_music.isPlaying && !hasEnded)
+        {
+            EndMusic();
+        }
     }
 
     public void EndSong()
