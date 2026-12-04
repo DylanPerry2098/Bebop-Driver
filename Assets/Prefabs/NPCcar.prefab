@@ -125,5 +125,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbb541c263de1e446ab82780909075e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleBehavior
+  store: {fileID: 0}
   speed: 10
   travelDistance: 20

@@ -10,7 +10,7 @@ public class Store : MonoBehaviour
     public static event Action endLevel;
     
         // SongManager
-    public static event Action<int> startMetronome;
+    public static event Action<int, int, float> startMetronome;
     public static event Action startComposer;
     
         // MusicPlayer
@@ -18,36 +18,52 @@ public class Store : MonoBehaviour
     public static event Action musicEnded;
 
     // Metronome
+    public static event Action<int> indicateQuarterNote;
     public static event Action validActiveBeatEvent;
     public static event Action invalidActiveBeatEvent;
     public static event Action<int> emitLastBeatEvent;
     
-        // Input Handler
-        public static event Action<int> slideInputEvent;
+    // Input Handler
+    public static event Action<int> slideInputEvent;
 
-        public static event Action<int> changeLaneEvent;
-        // Composer
-        
-        // Judge
-        public static event Action successEvent;
-        public static event Action failEvent;
-        
+    public static event Action<int> changeLaneEvent;
+    // Composer
+    public static event Action<int[]> SpawnCars;
+    
+    // Judge
+    public static event Action successEvent;
+    public static event Action failEvent;
+    
+    // Other
+    public static event Action pauseGame;
+    public static event Action resumeGame;
+    
     
     // Variables
-    private int input;
+    private int input = 0;
     private float songPosition;
     
     private int lastBeat;
     private int activeBeat;
 
+    // Composer data
+    private string title;
+    private string artist;
+    private int bpm;
+    private int duration;
+    private float offset;
+
+    private AudioClip songClip;
+    
+
     // Updater Functions that emit events
     
     // Song Manager
-    public void StartLevel(AudioSource music, int beatsPerMinute)
+    public void StartLevel(AudioSource music)
     {
+        startComposer?.Invoke();
         startMusicPlayer?.Invoke(music);
-        startMetronome?.Invoke(beatsPerMinute);
-        // startComposer?.Invoke();
+        startMetronome?.Invoke(bpm, duration, offset);
         
         startLevel?.Invoke();
     }
@@ -60,6 +76,20 @@ public class Store : MonoBehaviour
     public void EndLevel()
     {
         endLevel?.Invoke();
+    }
+    // Composer
+    public void InitalizeMusicComponents(JsonReader.LevelData levelData)
+    {
+        title = levelData.title;
+        artist = levelData.artist;
+        bpm = levelData.bpm;
+        duration = levelData.duration;
+        offset = levelData.offset;
+    }
+
+    public void SpawnNpcCars(int[] carArray)
+    {
+        SpawnCars?.Invoke(carArray);
     }
     
     // Music Player
@@ -78,6 +108,8 @@ public class Store : MonoBehaviour
         musicEnded?.Invoke();
     }
     
+    //
+    
     // Metronome
     public void UpdateLastBeat(int lastBeat)
     {
@@ -94,6 +126,11 @@ public class Store : MonoBehaviour
     {
         activeBeat = -1;
         invalidActiveBeatEvent?.Invoke();
+    }
+
+    public void IndicateQuarterNote(int quarterNote)
+    {
+        indicateQuarterNote?.Invoke(quarterNote);
     }
 
     public int GetActiveBeat()
@@ -118,6 +155,18 @@ public class Store : MonoBehaviour
     {
         changeLaneEvent?.Invoke(input);
         successEvent?.Invoke();
+    }
+    
+    // Other
+
+    public void PauseGame()
+    {
+        pauseGame?.Invoke();
+    }
+
+    public void ResumeGame()
+    {
+        resumeGame?.Invoke();
     }
     
 }

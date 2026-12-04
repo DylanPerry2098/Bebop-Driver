@@ -19,7 +19,7 @@ public class ObstacleSpawner : MonoBehaviour
     // Call this from your beat detection script
     private void OnEnable()
     {
-        Store.validActiveBeatEvent += OnValidActiveBeat;
+        Store.SpawnCars += OnSpawnCars;
     }
 
     private void OnDisable()
@@ -27,9 +27,11 @@ public class ObstacleSpawner : MonoBehaviour
         Store.validActiveBeatEvent -= OnValidActiveBeat;
     }
 
-    public void OnValidActiveBeat()
+    public void OnSpawnCars(int[] carArray)
     {
-        SpawnEnemy();
+        if (carArray[0] == 1) {SpawnEnemyAtLane(0);}
+        if (carArray[1] == 1) {SpawnEnemyAtLane(1);}
+        if (carArray[2] == 1) {SpawnEnemyAtLane(2);}
     }
     
     public void SpawnEnemy()

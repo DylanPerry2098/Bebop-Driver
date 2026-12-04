@@ -6,12 +6,13 @@ public class SongManager : MonoBehaviour
 {
     public Store store;
     public AudioSource music;
-    public int beatsPerMinute;
     // Variable for level data
 
     private void OnEnable()
     {
         Store.musicEnded += EndLevel;
+        Store.pauseGame += OnPauseGame;
+        Store.resumeGame += OnResumeGame;
     }
 
     private void OnDisable()
@@ -25,8 +26,7 @@ public class SongManager : MonoBehaviour
         // Give track to music player (thru store)
         // Give bpm to metronome (thru store)
         // Give level data to composer (thru store)
-        store.StartLevel(music, beatsPerMinute); // one more parameter for level data
-        
+        store.StartLevel(music); // one more parameter for level data
     }
 
     private void Update()
@@ -42,8 +42,20 @@ public class SongManager : MonoBehaviour
     {
         // Stop the level
         store.EndLevel();
-        // Emit end level event (through store)
+        Time.timeScale = 0; // To stop the updating
+        
         // Compute player's final score
+        // Show it to the player through a pause screen
+    }
+    
+    private void OnPauseGame()
+    {
+        Time.timeScale = 0;
+    }
+
+    private void OnResumeGame()
+    {
+        Time.timeScale = 1;
     }
 
     

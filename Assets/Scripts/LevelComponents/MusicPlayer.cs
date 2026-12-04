@@ -11,7 +11,10 @@ public class MusicPlayer : MonoBehaviour
     private void OnEnable()
     {
         Store.startMusicPlayer += StartMusicPlayer;
-        Store.updateLevel += UpdateSongPosition;
+        Store.updateLevel += OnUpdateLevel;
+        
+        Store.pauseGame += OnPauseGame;
+        Store.resumeGame += OnResumeGame;
     }
 
     private void OnDisable()
@@ -28,16 +31,22 @@ public class MusicPlayer : MonoBehaviour
        
     }
 
+    private void OnUpdateLevel()
+    {
+        UpdateSongPosition();
+    }
+
     private void UpdateSongPosition()
     {
         float songPosition = _music.time * 1000f;
         store.UpdateSongPosition(songPosition);
 
-        // Ends the level when the music stops playing
-        if (!_music.isPlaying && !hasEnded)
-        {
-            EndMusic();
-        }
+        // // Ends the level when the music stops playing
+        // if (!_music.isPlaying && !hasEnded)
+        // {
+        //     EndMusic();
+        // }
+        EndSong();
     }
 
     public void EndSong()
@@ -55,6 +64,8 @@ public class MusicPlayer : MonoBehaviour
         EndMusic();
     }
 
+    // Stop the music
+    // Called when GameManager emits end level event (thru store)
     private void EndMusic()
     {
         if (hasEnded)
@@ -64,6 +75,15 @@ public class MusicPlayer : MonoBehaviour
         Debug.Log("Level has ended");
         store.MusicEnded();
     }
-    // Stop the music
-    // Called when GameManager emits end level event (thru store)
+
+    private void OnPauseGame()
+    {
+        _music.Pause();
+    }
+
+    private void OnResumeGame()
+    {
+        _music.Play();
+    }
+    
 }

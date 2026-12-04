@@ -9,7 +9,7 @@ public class InputHandler : MonoBehaviour
 
     private void OnEnable()
     {
-        Store.updateLevel += GetInput;
+        Store.updateLevel += OnUpdateLevel;
     }
 
     private void OnDisable()
@@ -17,6 +17,11 @@ public class InputHandler : MonoBehaviour
         Store.updateLevel -= GetInput;
     }
     
+    private void OnUpdateLevel() 
+    {
+        GetInput();
+    }
+
     public void GetInput()
     {
         if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow))

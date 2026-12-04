@@ -10,7 +10,12 @@ public class Judge : MonoBehaviour
 
     private void OnEnable()
     {
-        Store.slideInputEvent += VerifyInput;
+        Store.slideInputEvent += OnSlideInputEvent;
+    }
+
+    private void OnSlideInputEvent(int input)
+    {
+        VerifyInput(input);
     }
 
     private void OnDisable()
