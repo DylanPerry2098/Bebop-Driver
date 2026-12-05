@@ -42,7 +42,8 @@ public class CarController : MonoBehaviour
 
     void OnDisable()
     {
-        Store.changeLaneEvent -= ChangeLane;
+        Store.changeLaneEvent -= OnChangeLaneEvent;
+        Store.slideInputEvent -= OnSlideInputEvent;
     }
 
     public bool CanChangeLane(int input)
@@ -58,13 +59,13 @@ public class CarController : MonoBehaviour
     // Called by Store event
     void ChangeLane(int input)
     {
-        // Either this should be handled by the Judge class, or there should be a better way of changing lanes.
-        // if (!CanChangeLane(input))
-        // {
-        //     return;
-        // }
-        // Player input
-        currentLane += input;
+        int targetLane = currentLane + input;
+        if (isLerping || targetLane < 0 || targetLane >= maxLane)
+        {
+            return;
+        }
+
+        currentLane = targetLane;
 
         float targetX = (currentLane - 1) * laneDistance;
         

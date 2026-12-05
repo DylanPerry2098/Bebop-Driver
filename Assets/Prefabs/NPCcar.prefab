@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 7626735748110085816}
   - component: {fileID: 3447769451000472432}
   - component: {fileID: 2850558010809362191}
-  - component: {fileID: 423164843637868998}
   - component: {fileID: 3788186538938292692}
+  - component: {fileID: 6780870118683694848}
   m_Layer: 0
   m_Name: NPCcar
   m_TagString: Untagged
@@ -92,8 +92,23 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &423164843637868998
-BoxCollider:
+--- !u!114 &3788186538938292692
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1455178944508766359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbb541c263de1e446ab82780909075e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleBehavior
+  store: {fileID: 0}
+  speed: 10
+  travelDistance: 20
+--- !u!135 &6780870118683694848
+SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -111,23 +126,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Radius: 0.56
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &3788186538938292692
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1455178944508766359}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbb541c263de1e446ab82780909075e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObstacleBehavior
-  store: {fileID: 0}
-  speed: 10
-  travelDistance: 20
 --- !u!1 &8094653040053448925
 GameObject:
   m_ObjectHideFlags: 0

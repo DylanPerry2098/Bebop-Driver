@@ -667,12 +667,12 @@ MonoBehaviour:
       m_Calls: []
   m_text: '<color=#39FF14><b>DRIVE</b></color>
 
-    Navigate the road and avoid obstacles.
+    Press A or D to navigate the road and avoid obstacles.
 
 
-    <color=#39FF14><b>FOLLOW THE BEAT</b></color>
+    <color=#39FF14><b>FOLLOW THE MUSIC</b></color>
 
-    Time your movements with the music.
+    Follow the beat indicator and time your movements to the rhythm.
 
 
     <color=#39FF14><b>SCORE POINTS</b></color>
