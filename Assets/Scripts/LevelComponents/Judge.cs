@@ -31,6 +31,7 @@ public class Judge : MonoBehaviour
     private void OnDisable()
     {
         Store.slideInputEvent -= VerifyInput;
+        Store.CanChangeLane -= OnCanChangeLane;
     }
     
     private void VerifyInput(int input)

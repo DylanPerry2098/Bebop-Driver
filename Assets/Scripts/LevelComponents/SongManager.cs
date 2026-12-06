@@ -10,8 +10,11 @@ using UnityEngine;
 public class SongManager : MonoBehaviour
 {
     public Store store;
-    public AudioSource music;
+    public AudioSource musicAs;
     // Variable for level data
+    [Header("Json")]
+    public TextAsset jsonFile;
+
 
     private void OnEnable()
     {
@@ -33,7 +36,8 @@ public class SongManager : MonoBehaviour
         // Give track to music player (thru store)
         // Give bpm to metronome (thru store)
         // Give level data to composer (thru store)
-        store.StartLevel(music); // one more parameter for level data
+        store.LoadJsonFile(jsonFile);
+        store.StartLevel(musicAs);
     }
 
     private void Update()

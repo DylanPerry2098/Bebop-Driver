@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class JsonReader: MonoBehaviour
 {
+    [Header("Dependencies")] 
+    public Store store;
+    
     [System.Serializable]
     public class KeyValuePair
     {
@@ -22,18 +25,33 @@ public class JsonReader: MonoBehaviour
         public float offset;
         public List<KeyValuePair> chartList;
         [HideInInspector] public Dictionary<int, int[]> chart;
+
+        public void initalizeChart()
+        {
+            chart = new Dictionary<int, int[]>();
+            foreach (KeyValuePair chartItem in chartList)
+            {
+                chart[chartItem.key] = chartItem.value;
+            }
+        }
     }
-    
-    public LevelData ImportLevelData(TextAsset jsonText)
+
+    private void OnEnable()
+    {
+        Store.LoadJsonEvent += ImportLevelData;
+    }
+
+    private void OnDisable()
+    {
+        Store.LoadJsonEvent -= ImportLevelData;
+    }
+
+    public void ImportLevelData(TextAsset jsonText)
     {
         LevelData levelData = new LevelData();
         levelData = JsonUtility.FromJson<LevelData>(jsonText.text);
-        levelData.chart = new Dictionary<int, int[]>();
+        levelData.initalizeChart();
         
-        foreach (KeyValuePair chartItem in levelData.chartList)
-        {
-            levelData.chart[chartItem.key] = chartItem.value;
-        }
-        return levelData;
+        store.InitMusicComponents(levelData);
     }
 }
