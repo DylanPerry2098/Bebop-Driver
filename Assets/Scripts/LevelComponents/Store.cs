@@ -91,7 +91,6 @@ public class Store : MonoBehaviour
         bpm = levelData.bpm;
         duration = levelData.duration;
         offset = levelData.offset;
-        Debug.Log(title);
         _chart = levelData.chart; // Shallow copy might be dangerous
     }
 
@@ -160,6 +159,7 @@ public class Store : MonoBehaviour
     {
         this.input = input;
         slideInputEvent?.Invoke(input);
+        changeLaneEvent?.Invoke(input);
     }
     
     // Judge
@@ -170,7 +170,6 @@ public class Store : MonoBehaviour
 
     public void EmitSuccess()
     {
-        changeLaneEvent?.Invoke(input);
         successEvent?.Invoke();
     }
     

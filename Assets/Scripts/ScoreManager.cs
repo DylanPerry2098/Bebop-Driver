@@ -30,23 +30,20 @@ public class ScoreManager : MonoBehaviour
             return;
         }
 
-        Store.startLevel += OnStartLevel;
-        Store.successEvent += OnSlideInputEvent;
-
         instance = this;
         transform.SetParent(null);
         DontDestroyOnLoad(gameObject);
     }
-
     private void OnEnable()
     {
         if (instance == this)
-            Store.successEvent += OnSlideInputEvent;
+            Store.startLevel += OnStartLevel;
+            Store.successEvent += OnSuccessEvent;
     }
 
     private void OnDisable()
     {
-        Store.successEvent -= OnSlideInputEvent;
+        Store.successEvent -= OnSuccessEvent;
     }
 
     private void OnDestroy()
@@ -57,7 +54,7 @@ public class ScoreManager : MonoBehaviour
         }
     }
 
-    public void OnSlideInputEvent()
+    public void OnSuccessEvent()
     {
         IncreaseScore();
     }
