@@ -6,7 +6,7 @@ public class MusicPlayer : MonoBehaviour
     // Variable for holding audio file with 
     [Header("Dependencies")]
     public Store store;
-    private AudioSource _musicAs;
+    public AudioSource _musicAs;
     private bool hasEnded;
 
     private void OnEnable()

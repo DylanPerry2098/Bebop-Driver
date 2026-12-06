@@ -11,9 +11,6 @@ public class Composer : MonoBehaviour
 {
     [Header("Dependencies")]
     public Store store;
-    [Header("Json")]
-    public JsonReader jsonReader;
-    public TextAsset jsonFile;
     
     private Dictionary<int, int[]> _chart;
 
@@ -29,10 +26,9 @@ public class Composer : MonoBehaviour
         Store.validActiveBeatEvent -= OnValidActiveBeatEvent;
     }
 
-    private void StartComposer()
+    private void StartComposer(Dictionary<int, int[]> chart)
     {
-        // Get Title, BPM, song length, offset
-        ImportLevelData();
+        _chart = chart;
     }
 
     private void OnValidActiveBeatEvent()
@@ -41,20 +37,21 @@ public class Composer : MonoBehaviour
         if (!_chart.ContainsKey(activeBeat))
         {
             // Debug.Log("Composer does not have beat #" + activeBeat);
+            // Fake Extra Charting, remove immediately after playtesting
             int[][] randomCars = new int[4][] { new int[3] { 1, 0, 0 } , new int[3] {0, 1, 0}, new int[3] {0, 0, 1}, new int[3] {0, 0, 0}};
-            store.SpawnNpcCars(randomCars[Random.Range(0, 4)]); // Fake Extra Charting, remove immediately after playtesting
+            store.SpawnNpcCars(randomCars[Random.Range(0, 4)]); 
             return;
         }
         // Debug.Log("Activating beat #" + activeBeat);
         store.SpawnNpcCars(_chart[activeBeat]);
     }
 
-    private void ImportLevelData()
-    {
-        JsonReader.LevelData levelData = jsonReader.ImportLevelData(jsonFile);
-        store.InitalizeMusicComponents(levelData);
-        _chart = levelData.chart;
-    }
+    // private void ImportLevelData()
+    // {
+    //     JsonReader.LevelData levelData = jsonReader.ImportLevelData(jsonFile);
+    //     store.InitalizeMusicComponents(levelData);
+    //     _chart = levelData.chart;
+    // }
 
     // What is the next button to press on which beat?
     // Creates the level (???)

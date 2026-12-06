@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -7,7 +8,7 @@ using UnityEngine;
 /// </summary>
 public class Store : MonoBehaviour
 {
-    // Events (definitely not finished)
+    // <------ EVENTS ------>
 
     public static event Action startLevel;
     public static event Action updateLevel;
@@ -15,7 +16,9 @@ public class Store : MonoBehaviour
     
         // SongManager
     public static event Action<int, int, float> startMetronome;
-    public static event Action startComposer;
+    public static event Action<Dictionary<int, int[]>> startComposer;
+
+    public static event Action<TextAsset> LoadJsonEvent;
     
         // MusicPlayer
     public static event Action<AudioSource> startMusicPlayer;
@@ -44,7 +47,7 @@ public class Store : MonoBehaviour
     public static event Action<bool> CanChangeLane;
     
     
-    // Variables
+    // <------ VARIABLES ------>
     private int input = 0;
     private float songPosition;
     
@@ -59,20 +62,37 @@ public class Store : MonoBehaviour
     private int bpm;
     private int duration;
     private float offset;
+    private Dictionary<int, int[]> _chart;
 
+    private AudioSource musicAs;
     private AudioClip songClip;
     
-
-    // Updater Functions that emit events
+    // <------ EVENT EMITTER FUNCTIONS ------>
     
     // Song Manager
-    public void StartLevel(AudioSource music)
+    public void StartLevel(AudioSource musicAs)
     {
-        startComposer?.Invoke();
-        startMusicPlayer?.Invoke(music);
+        startComposer?.Invoke(_chart);
+        startMusicPlayer?.Invoke(musicAs);
         startMetronome?.Invoke(bpm, duration, offset);
         
         startLevel?.Invoke();
+    }
+
+    public void LoadJsonFile(TextAsset jsonFile)
+    {
+        LoadJsonEvent?.Invoke(jsonFile);
+    }
+    
+    public void InitMusicComponents(JsonReader.LevelData levelData)
+    {
+        title = levelData.title;
+        artist = levelData.artist;
+        bpm = levelData.bpm;
+        duration = levelData.duration;
+        offset = levelData.offset;
+        Debug.Log(title);
+        _chart = levelData.chart; // Shallow copy might be dangerous
     }
 
     public void UpdateLevel()
@@ -85,14 +105,6 @@ public class Store : MonoBehaviour
         endLevel?.Invoke();
     }
     // Composer
-    public void InitalizeMusicComponents(JsonReader.LevelData levelData)
-    {
-        title = levelData.title;
-        artist = levelData.artist;
-        bpm = levelData.bpm;
-        duration = levelData.duration;
-        offset = levelData.offset;
-    }
 
     public void SpawnNpcCars(int[] carArray)
     {
