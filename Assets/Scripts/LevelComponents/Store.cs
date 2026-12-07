@@ -59,6 +59,7 @@ public class Store : MonoBehaviour
     // Composer data
     private string title;
     private string artist;
+    private string path;
     private int bpm;
     private int duration;
     private float offset;
@@ -88,6 +89,7 @@ public class Store : MonoBehaviour
     {
         title = levelData.title;
         artist = levelData.artist;
+        path = levelData.path;
         bpm = levelData.bpm;
         duration = levelData.duration;
         offset = levelData.offset;
@@ -165,7 +167,7 @@ public class Store : MonoBehaviour
     // Judge
     public void EmitFail()
     {
-        // failEvent?.Invoke();
+        failEvent?.Invoke();
     }
 
     public void EmitSuccess()
