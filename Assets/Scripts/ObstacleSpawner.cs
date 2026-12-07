@@ -8,6 +8,7 @@ public class ObstacleSpawner : MonoBehaviour
     public Store store;
     public GameObject[] spawnableObstacles;
     public Transform spawnPoint;
+    public GameObject beatLinePrefab;
 
     [Header("Customizable Lane Positions")]
     [Tooltip("X offsets relative to the SpawnPoint")]
@@ -20,11 +21,13 @@ public class ObstacleSpawner : MonoBehaviour
     private void OnEnable()
     {
         Store.SpawnCars += OnSpawnCars;
+        Store.validActiveBeatEvent += OnValidBeatEvent;
     }
 
     private void OnDisable()
     {
         Store.SpawnCars -= OnSpawnCars;
+        Store.validActiveBeatEvent -= OnValidBeatEvent;
     }
 
     public void OnSpawnCars(int[] carArray)
@@ -32,6 +35,19 @@ public class ObstacleSpawner : MonoBehaviour
         if (carArray[0] == 1) {SpawnEnemyAtLane(0);}
         if (carArray[1] == 1) {SpawnEnemyAtLane(1);}
         if (carArray[2] == 1) {SpawnEnemyAtLane(2);}
+    }
+
+    public void OnValidBeatEvent()
+    {
+        Vector3 spawnPosition = spawnPoint.position;
+
+        spawnPosition.x += lanePositions[1];
+
+        Instantiate(
+            beatLinePrefab,
+            spawnPosition,
+            spawnPoint.rotation
+        );
     }
     
     public void SpawnEnemy()
