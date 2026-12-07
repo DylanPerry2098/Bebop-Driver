@@ -10,13 +10,17 @@ public class ObstacleBehavior : MonoBehaviour
 
     private float distanceTravelled;
 
-    private void Awake()
+    private void OnEnable()
     {
-        Store.pauseGame += OnPauseGame;
-        Store.resumeGame += OnResumeGame;
+        Store.updateLevel += OnUpdateLevel;
     }
 
-    void Update()
+    private void OnDisable()
+    {
+        Store.updateLevel -= OnUpdateLevel;
+    }
+    
+    void OnUpdateLevel()
     {
         float movement = speed * Time.deltaTime;
 
@@ -43,15 +47,5 @@ public class ObstacleBehavior : MonoBehaviour
             Debug.Log(ScoreManager.instance);
             ScoreManager.instance.DecreaseScore();
         }
-    }
-
-    private void OnPauseGame()
-    {
-        Time.timeScale = 0;
-    }
-
-    private void OnResumeGame()
-    {
-        Time.timeScale = 1;
     }
 }

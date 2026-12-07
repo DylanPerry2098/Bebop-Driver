@@ -94,7 +94,7 @@ public class GameManager : MonoBehaviour
 
         obstaclesHit++;
         UpdateObstaclesHitText();
-
+        Debug.Log(obstaclesHit);
         if (obstaclesHit > obstacleHitLimit)
             ShowResultScreen(false);
     }
