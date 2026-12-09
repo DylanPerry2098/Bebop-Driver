@@ -6,6 +6,7 @@
   "duration": 224,
   "offset": 0.2,
   "chartList": [
+    {"key": 0, "value": [0, 0, 0]},
     {"key": 1, "value": [0, 1, 0]},
     {"key": 2, "value": [0, 0, 0]},
     {"key": 3, "value": [1, 0, 0]},
