@@ -15,6 +15,8 @@ public class SongManager : MonoBehaviour
     [Header("Json")]
     public TextAsset jsonFile;
 
+    [Header("Start Position")] public int beatStartPosition = -1;
+
 
     private void OnEnable()
     {
@@ -38,6 +40,11 @@ public class SongManager : MonoBehaviour
         // Give level data to composer (thru store)
         store.LoadJsonFile(jsonFile);
         store.StartLevel(musicAs);
+
+        if (beatStartPosition > 0)
+        {
+            ChangeSongPos(beatStartPosition);
+        }
     }
 
     private void Update()
@@ -56,6 +63,11 @@ public class SongManager : MonoBehaviour
         
         // Compute player's final score
         // Show it to the player through a pause screen
+    }
+    
+    public void ChangeSongPos(int beat)
+    {
+        store.EmitChangeSongPos(beat);
     }
     
     private void OnPauseGame()

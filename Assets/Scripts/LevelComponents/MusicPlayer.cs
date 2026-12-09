@@ -14,9 +14,10 @@ public class MusicPlayer : MonoBehaviour
     {
         Store.startMusicPlayer += StartMusicPlayer;
         Store.updateLevel += OnUpdateLevel;
-        
         Store.pauseGame += OnPauseGame;
         Store.resumeGame += OnResumeGame;
+
+        Store.ChangeSongPos += OnChangeSongPos; //DEBUG
     }
 
     private void OnDisable()
@@ -25,6 +26,8 @@ public class MusicPlayer : MonoBehaviour
         Store.updateLevel -= OnUpdateLevel;
         Store.pauseGame -= OnPauseGame;
         Store.resumeGame -= OnResumeGame;
+        
+        Store.ChangeSongPos -= OnChangeSongPos; //DEBUG
     }
 
     private void StartMusicPlayer(AudioSource music)
@@ -100,5 +103,14 @@ public class MusicPlayer : MonoBehaviour
         isPaused = false;
         _musicAs.UnPause();
     }
-    
+
+    /// <summary>
+    /// Changes the position of the song for charting purposes.
+    /// </summary>
+    /// <param name="beat"></param>
+    private void OnChangeSongPos(int beat, int bpm)
+    {
+        float newSongTime = (60f / bpm) * beat;
+        _musicAs.time = newSongTime;
+    }
 }

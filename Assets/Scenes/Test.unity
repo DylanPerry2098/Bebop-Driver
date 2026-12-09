@@ -287,9 +287,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5282753085309571869, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
       insertIndex: 5
       addedObject: {fileID: 323616189}
-    - targetCorrespondingSourceObject: {fileID: 5282753085309571869, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1304653149}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
 --- !u!1 &256719570 stripped
@@ -332,7 +329,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1303297267}
+  m_Father: {fileID: 494389779}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
@@ -552,6 +549,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BeatNotifier
   notifierText: {fileID: 323616190}
+--- !u!224 &494389779 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5282753085309571869, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
+  m_PrefabInstance: {fileID: 256719569}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &784741150
 GameObject:
   m_ObjectHideFlags: 0
@@ -561,8 +563,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 784741151}
-  - component: {fileID: 784741153}
-  - component: {fileID: 784741152}
   m_Layer: 5
   m_Name: RightEndIndicator
   m_TagString: Untagged
@@ -582,14 +582,14 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1304653149}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: -110, y: 90}
   m_SizeDelta: {x: 25, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &784741152
+--- !u!114 &784741152 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4857232867576457313, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
   m_PrefabInstance: {fileID: 256719569}
@@ -896,7 +896,7 @@ MonoBehaviour:
   - -2.4
   - 0
   - 2.4
-  randomizeLane: 1
+  randomizeLane: 0
 --- !u!4 &1740521608
 Transform:
   m_ObjectHideFlags: 0
@@ -1098,7 +1098,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicPlayer
   store: {fileID: 2085356774}
-  _musicAs: {fileID: 305566632}
 --- !u!114 &2085356773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1272,3 +1271,4 @@ SceneRoots:
   - {fileID: 1631166463}
   - {fileID: 935283585}
   - {fileID: 1499687564}
+  - {fileID: 784741151}

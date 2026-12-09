@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Central data and event store for rhythm game components.
-/// Stores various events to be emitted when other class call Store functions.
+/// Central data and event store for classes maintaining the rhythm.
+/// Stores various events to be emitted when other classes call Store functions.
 /// </summary>
 public class Store : MonoBehaviour
 {
@@ -46,6 +46,8 @@ public class Store : MonoBehaviour
     public static event Action resumeGame;
     public static event Action<bool> CanChangeLane;
     
+    // Debug
+    public static event Action<int, int> ChangeSongPos;
     
     // <------ VARIABLES ------>
     private int input = 0;
@@ -71,6 +73,10 @@ public class Store : MonoBehaviour
     // <------ EVENT EMITTER FUNCTIONS ------>
     
     // Song Manager
+    /// <summary>
+    /// Initializes the <see cref="Composer"/>, <see cref="MusicPlayer"/>, and <see cref="Metronome"/>.
+    /// </summary>
+    /// <param name="musicAs"></param>
     public void StartLevel(AudioSource musicAs)
     {
         startComposer?.Invoke(_chart);
@@ -80,11 +86,19 @@ public class Store : MonoBehaviour
         startLevel?.Invoke();
     }
 
+    /// <summary>
+    /// Deserializes the provided JSON File.
+    /// </summary>
+    /// <param name="jsonFile"></param>
     public void LoadJsonFile(TextAsset jsonFile)
     {
         LoadJsonEvent?.Invoke(jsonFile);
     }
     
+    /// <summary>
+    /// Initalizes the level data to store variables after JSON deserialization.
+    /// </summary>
+    /// <param name="levelData"></param>
     public void InitMusicComponents(JsonReader.LevelData levelData)
     {
         title = levelData.title;
@@ -96,6 +110,9 @@ public class Store : MonoBehaviour
         _chart = levelData.chart; // Shallow copy might be dangerous
     }
 
+    /// <summary>
+    /// Updates the different rhythm component classes.
+    /// </summary>
     public void UpdateLevel()
     {
         updateLevel?.Invoke();
@@ -192,5 +209,11 @@ public class Store : MonoBehaviour
     {
         _canChangeLane = canChangeLane;
         CanChangeLane?.Invoke(canChangeLane);
+    }
+    
+    // Debug
+    public void EmitChangeSongPos(int beat)
+    {
+        ChangeSongPos?.Invoke(beat, bpm);
     }
 }
