@@ -2,6 +2,9 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// Deserializes a provided JSON file containing level metadata, metronome settings, and the level's chart.
+/// </summary>
 public class JsonReader: MonoBehaviour
 {
     [Header("Dependencies")] 
@@ -46,7 +49,7 @@ public class JsonReader: MonoBehaviour
         Store.LoadJsonEvent -= ImportLevelData;
     }
 
-    public void ImportLevelData(TextAsset jsonText)
+    private void ImportLevelData(TextAsset jsonText)
     {
         LevelData levelData = new LevelData();
         levelData = JsonUtility.FromJson<LevelData>(jsonText.text);

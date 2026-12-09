@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using TMPro;
 
@@ -7,4 +8,6 @@ public class ScoreDisplay : MonoBehaviour
     {
         ScoreManager.instance.SetScoreText(GetComponent<TMP_Text>());
     }
+
+    
 }
