@@ -2,20 +2,21 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// Coordinates all the rhythm components via the <see cref="Store"/> class.
-/// These include but are not limited to: <see cref="InputHandler"/>, <see cref="Composer"/>, <see cref="Judge"/>,
+/// Coordinates all the rhythm components via the <see cref="Store"/> class, and handles their Start and Update functions. <br />
+/// These components include but are not limited to: <see cref="InputHandler"/>, <see cref="Composer"/>, <see cref="Judge"/>,
 /// <see cref="Metronome"/>, and <see cref="MusicPlayer"/>.
-/// Collectively calls all component's custom start and update functions.
 /// </summary>
 public class SongManager : MonoBehaviour
 {
+    [Header("Dependencies")]
     public Store store;
     public AudioSource musicAs;
-    // Variable for level data
     [Header("Json")]
     public TextAsset jsonFile;
 
+    [Header("Start Position")] public int beatStartPosition = -1;
 
+    
     private void OnEnable()
     {
         Store.musicEnded += EndLevel;
@@ -29,7 +30,7 @@ public class SongManager : MonoBehaviour
         Store.pauseGame -= OnPauseGame;
         Store.resumeGame -= OnResumeGame;
     }
-
+    
     private void Start()
     {
         // Emits event telling all components (thru store) that game is starting
@@ -38,6 +39,11 @@ public class SongManager : MonoBehaviour
         // Give level data to composer (thru store)
         store.LoadJsonFile(jsonFile);
         store.StartLevel(musicAs);
+
+        if (beatStartPosition > 0)
+        {
+            ChangeSongPos(beatStartPosition);
+        }
     }
 
     private void Update()
@@ -49,6 +55,9 @@ public class SongManager : MonoBehaviour
         store.UpdateLevel();
     }
 
+    /// <summary>
+    /// Ends the level when the music finishes playing.
+    /// </summary>
     private void EndLevel()
     {
         // Stop the level
@@ -58,11 +67,26 @@ public class SongManager : MonoBehaviour
         // Show it to the player through a pause screen
     }
     
+    /// <summary>
+    /// Debug function for changing where the song starts.
+    /// </summary>
+    /// <param name="beat"></param>
+    public void ChangeSongPos(int beat)
+    {
+        store.EmitChangeSongPos(beat);
+    }
+    
+    /// <summary>
+    /// Pauses the game.
+    /// </summary>
     private void OnPauseGame()
     {
         Time.timeScale = 0;
     }
 
+    /// <summary>
+    /// Resumes the game.
+    /// </summary>
     private void OnResumeGame()
     {
         Time.timeScale = 1;
