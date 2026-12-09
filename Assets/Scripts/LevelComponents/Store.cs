@@ -137,6 +137,7 @@ public class Store : MonoBehaviour
     public void ValidActiveBeat(int activeBeat)
     {
         this.activeBeat = activeBeat;
+        Debug.Log(activeBeat);
         validActiveBeatEvent?.Invoke();
     }
 

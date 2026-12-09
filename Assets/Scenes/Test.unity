@@ -1163,6 +1163,7 @@ MonoBehaviour:
   - {fileID: 1455178944508766359, guid: 530f6051c3e8f3c4d887e4131366ac4e, type: 3}
   - {fileID: 1455178944508766359, guid: 70aa95a4692995a4d8d4fae54639be07, type: 3}
   spawnPoint: {fileID: 113169135}
+  beatLinePrefab: {fileID: 1654898574130283546, guid: f65a5f0a5fe428d458b2e3a8a94691c6, type: 3}
   lanePositions:
   - -2.4
   - 0
