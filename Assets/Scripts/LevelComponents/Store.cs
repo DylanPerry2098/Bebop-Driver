@@ -118,6 +118,9 @@ public class Store : MonoBehaviour
         updateLevel?.Invoke();
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
     public void EndLevel()
     {
         endLevel?.Invoke();
