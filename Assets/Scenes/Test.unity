@@ -1156,8 +1156,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Composer
   store: {fileID: 2085356774}
-  jsonReader: {fileID: 2085356776}
-  jsonFile: {fileID: 4900000, guid: 4c7e05a65d0d4b1b808ce0dc7c57cc39, type: 3}
 --- !u!114 &2085356771
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1185,6 +1183,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicPlayer
   store: {fileID: 2085356774}
+  _musicAs: {fileID: 305566632}
 --- !u!114 &2085356773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1198,7 +1197,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SongManager
   store: {fileID: 2085356774}
-  music: {fileID: 305566632}
+  musicAs: {fileID: 305566632}
+  jsonFile: {fileID: 4900000, guid: 4c7e05a65d0d4b1b808ce0dc7c57cc39, type: 3}
 --- !u!114 &2085356774
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1236,6 +1236,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a78c65279f07ef4095505cf53b98751, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JsonReader
+  store: {fileID: 2085356774}
 --- !u!1 &2110539379
 GameObject:
   m_ObjectHideFlags: 0
@@ -1294,6 +1295,10 @@ PrefabInstance:
       propertyPath: store
       value: 
       objectReference: {fileID: 2085356774}
+    - target: {fileID: 4009433008029358983, guid: fd7c7a94e1d70924a80adb4fc19c9903, type: 3}
+      propertyPath: moveSpeed
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 4009433008029358983, guid: fd7c7a94e1d70924a80adb4fc19c9903, type: 3}
       propertyPath: inputHandler
       value: 

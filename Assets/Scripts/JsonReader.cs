@@ -24,7 +24,7 @@ public class JsonReader: MonoBehaviour
         public int duration;
         public float offset;
         public List<KeyValuePair> chartList;
-        [HideInInspector] public Dictionary<int, int[]> chart;
+        [NonSerialized, HideInInspector] public Dictionary<int, int[]> chart;
 
         public void initalizeChart()
         {

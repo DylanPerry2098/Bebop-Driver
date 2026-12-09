@@ -9,15 +9,14 @@ public class CarController : MonoBehaviour
     public InputHandler inputHandler;
     [Header("Speed")]
     public float speed = 5f;
-    public float moveSpeed = 3f;
+    [Min(0.01f)]
+    public float moveSpeed = 12f;
     [Header("Distance")]
     public float laneDistance = 2f;
     [Header("Lane")]
     public int maxLane = 2;
     private int currentLane = 1;
     
-    private float timeElapsed;
-
     private bool isLerping = false;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -65,6 +64,12 @@ public class CarController : MonoBehaviour
             return;
         }
 
+        if (moveSpeed <= 0f)
+        {
+            Debug.LogError("Move speed must be greater than zero.", this);
+            return;
+        }
+
         currentLane = targetLane;
 
         float targetX = (currentLane - 1) * laneDistance;
@@ -81,16 +86,15 @@ public class CarController : MonoBehaviour
     IEnumerator LerpCar(Vector3 targetPosition)
     {
         isLerping = true;
-        timeElapsed = 0;
-        float lerpTime = targetPosition.magnitude / moveSpeed;
+        Vector3 startPosition = transform.position;
+        float lerpTime = Vector3.Distance(startPosition, targetPosition) / moveSpeed;
+        float timeElapsed = 0f;
         
-        while (timeElapsed < 0.25f)
+        while (timeElapsed < lerpTime)
         {
             timeElapsed += Time.deltaTime;
-            timeElapsed = Mathf.Clamp(timeElapsed, 0, 1);
-            
-            float t = timeElapsed / lerpTime;
-            transform.position = Vector3.Lerp(transform.position, targetPosition, t);
+            float t = Mathf.Clamp01(timeElapsed / lerpTime);
+            transform.position = Vector3.Lerp(startPosition, targetPosition, t);
             
             yield return null;
         }

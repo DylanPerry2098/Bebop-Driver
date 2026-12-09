@@ -8,6 +8,7 @@ public class MusicPlayer : MonoBehaviour
     public Store store;
     public AudioSource _musicAs;
     private bool hasEnded;
+    private bool isPaused;
 
     private void OnEnable()
     {
@@ -30,6 +31,7 @@ public class MusicPlayer : MonoBehaviour
     {
         _musicAs = music;
         hasEnded = false;
+        isPaused = false;
         _musicAs.Play();
        
     }
@@ -48,7 +50,7 @@ public class MusicPlayer : MonoBehaviour
         store.UpdateSongPosition(songPosition);
 
         // // Ends the level when the music stops playing
-        if (!_musicAs.isPlaying && !hasEnded)
+        if (!isPaused && !_musicAs.isPlaying && !hasEnded)
         {
             EndMusic();
         }
@@ -83,12 +85,20 @@ public class MusicPlayer : MonoBehaviour
 
     private void OnPauseGame()
     {
+        if (_musicAs == null)
+            return;
+
+        isPaused = true;
         _musicAs.Pause();
     }
 
     private void OnResumeGame()
     {
-        _musicAs.Play();
+        if (_musicAs == null)
+            return;
+
+        isPaused = false;
+        _musicAs.UnPause();
     }
     
 }
