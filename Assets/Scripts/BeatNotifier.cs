@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -9,12 +10,14 @@ public class BeatNotifier : MonoBehaviour
     {
         Store.successEvent += OnSuccessEvent;
         Store.failEvent += OnFailEvent;
+        Store.validActiveBeatEvent += OnValidBeatEvent;
     }
 
     private void OnDisable()
     {
         Store.successEvent -= OnSuccessEvent;
         Store.failEvent -= OnFailEvent;
+        Store.invalidActiveBeatEvent += OnValidBeatEvent;
     }
     private void OnSuccessEvent()
     {
@@ -28,5 +31,10 @@ public class BeatNotifier : MonoBehaviour
         // Debug.Log("Bad!");
         notifierText.text = "BAD!";
         notifierText.color = Color.red;
+    }
+
+    private void OnValidBeatEvent()
+    {
+        notifierText.text = "";
     }
 }
