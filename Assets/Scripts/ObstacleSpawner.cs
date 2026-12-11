@@ -5,7 +5,6 @@ using Random = UnityEngine.Random;
 public class ObstacleSpawner : MonoBehaviour
 {
     [Header("References")] 
-    public Store store;
     public GameObject[] spawnableObstacles;
     public Transform spawnPoint;
     public GameObject beatLinePrefab;

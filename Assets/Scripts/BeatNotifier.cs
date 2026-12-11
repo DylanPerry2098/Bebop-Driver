@@ -11,6 +11,7 @@ public class BeatNotifier : MonoBehaviour
     
     private void OnEnable()
     {
+        Store.startLevel += OnStartLevel;
         Store.successEvent += OnSuccessEvent;
         Store.failEvent += OnFailEvent;
         Store.validActiveBeatEvent += OnValidBeatEvent;
@@ -19,11 +20,18 @@ public class BeatNotifier : MonoBehaviour
 
     private void OnDisable()
     {
+        Store.startLevel -= OnStartLevel;
         Store.successEvent -= OnSuccessEvent;
         Store.failEvent -= OnFailEvent;
         Store.validActiveBeatEvent -= OnValidBeatEvent;
         Store.invalidActiveBeatEvent -= OnInvalidBeatEvent;
     }
+
+    private void OnStartLevel()
+    {
+        notifierText.text = "";
+    }
+    
     private void OnSuccessEvent()
     {
         // Debug.Log("Good!");

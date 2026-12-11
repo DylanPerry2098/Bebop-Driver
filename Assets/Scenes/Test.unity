@@ -185,6 +185,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Menu
       objectReference: {fileID: 0}
+    - target: {fileID: 4516686224420733074, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 4516686224420733074, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 4857232867576457313, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 04aff3b30d1aad04d8a600584799b9ce, type: 3}
     - target: {fileID: 5216062942804326005, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -269,6 +281,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6888543371872067105, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 04aff3b30d1aad04d8a600584799b9ce, type: 3}
     - target: {fileID: 6901173700425694661, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -277,6 +293,14 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 349228336}
+    - target: {fileID: 7914887913831529525, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 7914887913831529525, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 8765205740301996953, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -1047,7 +1071,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbee67c342fd2b3458460058b6ddf2dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleSpawner
-  store: {fileID: 2085356774}
   spawnableObstacles:
   - {fileID: 1455178944508766359, guid: 530f6051c3e8f3c4d887e4131366ac4e, type: 3}
   - {fileID: 1455178944508766359, guid: 70aa95a4692995a4d8d4fae54639be07, type: 3}
@@ -1359,6 +1382,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BeatIndicator
   endIndicatorLeft: {fileID: 1726180930}
   endIndicatorRight: {fileID: 784741152}
+  lightOn: {fileID: 21300000, guid: 976e76b0d873fe4449ae34e9aac18bdb, type: 3}
+  lightOff: {fileID: 21300000, guid: 04aff3b30d1aad04d8a600584799b9ce, type: 3}
 --- !u!1001 &2102791007590084231
 PrefabInstance:
   m_ObjectHideFlags: 0
