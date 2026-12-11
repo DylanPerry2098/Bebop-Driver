@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class MusicPlayer : MonoBehaviour
@@ -16,6 +17,8 @@ public class MusicPlayer : MonoBehaviour
         Store.updateLevel += OnUpdateLevel;
         Store.pauseGame += OnPauseGame;
         Store.resumeGame += OnResumeGame;
+        Store.failEvent += OnFailEvent;
+        Store.validActiveBeatEvent += OnActiveBeatEvent;
 
         Store.ChangeSongPos += OnChangeSongPos; //DEBUG
     }
@@ -26,6 +29,8 @@ public class MusicPlayer : MonoBehaviour
         Store.updateLevel -= OnUpdateLevel;
         Store.pauseGame -= OnPauseGame;
         Store.resumeGame -= OnResumeGame;
+        Store.failEvent -= OnFailEvent;
+        Store.validActiveBeatEvent -= OnActiveBeatEvent;
         
         Store.ChangeSongPos -= OnChangeSongPos; //DEBUG
     }
@@ -102,6 +107,16 @@ public class MusicPlayer : MonoBehaviour
 
         isPaused = false;
         _musicAs.UnPause();
+    }
+
+    private void OnFailEvent()
+    {
+        _musicAs.volume = 0.0f;
+    }
+
+    private void OnActiveBeatEvent()
+    {
+        _musicAs.volume = 1f;
     }
 
     /// <summary>

@@ -11,6 +11,9 @@ public class BeatIndicator : MonoBehaviour
 
     public Image endIndicatorLeft;
     public Image endIndicatorRight;
+
+    public Sprite lightOn;
+    public Sprite lightOff;
     
     private void OnEnable()
     {
@@ -24,30 +27,16 @@ public class BeatIndicator : MonoBehaviour
         Store.validActiveBeatEvent -= OnValidActiveBeat;
         Store.invalidActiveBeatEvent -= OnInvalidActiveBeat;
     }
-    // void OnIndicateQuarterNote(int quarterNote)
-    // {
-    //     if (quarterNote == 2)
-    //     {
-    //         secondQuarterLeft.color = Color.yellow;
-    //         secondQuarterRight.color = Color.yellow;
-    //     }
-    //     else
-    //     {
-    //         secondQuarterLeft.color = Color.gray;
-    //         secondQuarterRight.color = Color.gray;
-    //     }
-    //     
-    // }
 
     void OnValidActiveBeat()
     {
-        endIndicatorLeft.color = Color.green;
-        endIndicatorRight.color = Color.green;
+        endIndicatorLeft.sprite = lightOn;
+        endIndicatorRight.sprite = lightOn;
     }
 
     void OnInvalidActiveBeat()
     {
-        endIndicatorLeft.color = Color.gray;
-        endIndicatorRight.color = Color.gray;
+        endIndicatorLeft.sprite = lightOff;
+        endIndicatorRight.sprite = lightOff;
     }
 }
