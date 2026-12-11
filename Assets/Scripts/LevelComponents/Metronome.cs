@@ -24,13 +24,6 @@ public class Metronome : MonoBehaviour
     private float activeBeatStartPos;
     private float activeBeatEndPos;
 
-    private enum QuarterNote
-    {
-      First = 1, Second = 2, Third = 3, Fourth = 4
-    }
-    private float quarterNoteDurationMs;
-    private QuarterNote currentQuarterNote;
-
     private void OnEnable()
     {
         Store.startMetronome += StartMetronome;
@@ -55,9 +48,6 @@ public class Metronome : MonoBehaviour
         activeBeat = -1;
         activeBeatStartPos = nextBeatPosition - margin;
         activeBeatEndPos = nextBeatPosition + margin;
-        
-        quarterNoteDurationMs = beatDurationMs / 4f;
-        currentQuarterNote = QuarterNote.Fourth;
     }
 
     private void UpdateMetronome()
@@ -80,15 +70,11 @@ public class Metronome : MonoBehaviour
             {
                 return;
             }
-            currentQuarterNote = QuarterNote.Fourth;
-            store.IndicateQuarterNote( (int) currentQuarterNote);
-            
             activeBeat = lastBeat;
             store.ValidActiveBeat(activeBeat);
         }
         else
         {
-            DetermineQuarterNote();   
             // set active beat to invalid
             if (activeBeat == -1)
             {
@@ -99,29 +85,6 @@ public class Metronome : MonoBehaviour
             store.InvalidActiveBeat();
         }
         // Debug.Log(activeBeat);
-    }
-
-    private void DetermineQuarterNote()
-    {
-        float secondQuarterPosition =  nextBeatPosition - (2 * quarterNoteDurationMs);
-        float thirdQuarterPosition = nextBeatPosition - (1 * quarterNoteDurationMs);
-        float fourthQuarterPosition =  nextBeatPosition;
-        
-        if (currentQuarterNote != QuarterNote.First && (songPosition < secondQuarterPosition))
-        {
-            currentQuarterNote = QuarterNote.First;
-            store.IndicateQuarterNote( (int) currentQuarterNote);
-        } 
-        else if (currentQuarterNote != QuarterNote.Second && (songPosition < thirdQuarterPosition))
-        {
-            currentQuarterNote = QuarterNote.Second;
-            store.IndicateQuarterNote( (int) currentQuarterNote);
-        }
-        else if (currentQuarterNote !=  QuarterNote.Third && songPosition < fourthQuarterPosition)
-        {
-            currentQuarterNote = QuarterNote.Third;
-            store.IndicateQuarterNote( (int) currentQuarterNote);
-        }
     }
     
 

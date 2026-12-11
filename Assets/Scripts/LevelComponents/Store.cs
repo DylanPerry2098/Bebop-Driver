@@ -25,10 +25,9 @@ public class Store : MonoBehaviour
     public static event Action musicEnded;
 
     // Metronome
-    public static event Action<int> indicateQuarterNote;
     public static event Action validActiveBeatEvent;
     public static event Action invalidActiveBeatEvent;
-    public static event Action<int> emitLastBeatEvent;
+    // public static event Action<int> emitLastBeatEvent;
     
     // Input Handler
     public static event Action<int> slideInputEvent;
@@ -165,11 +164,6 @@ public class Store : MonoBehaviour
     {
         activeBeat = -1;
         invalidActiveBeatEvent?.Invoke();
-    }
-
-    public void IndicateQuarterNote(int quarterNote)
-    {
-        indicateQuarterNote?.Invoke(quarterNote);
     }
 
     public int GetActiveBeat()
