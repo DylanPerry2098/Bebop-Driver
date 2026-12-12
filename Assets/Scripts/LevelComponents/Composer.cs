@@ -33,6 +33,7 @@ public class Composer : MonoBehaviour
     private void OnValidActiveBeatEvent()
     {
         int activeBeat = store.GetActiveBeat();
+        Debug.Log("Current Beat:" + activeBeat);
         if (!_chart.ContainsKey(activeBeat))
         {
             // int[][] randomCars = new int[4][] { new int[3] { 1, 0, 0 } , new int[3] {0, 1, 0}, new int[3] {0, 0, 1}, new int[3] {0, 0, 0}};
