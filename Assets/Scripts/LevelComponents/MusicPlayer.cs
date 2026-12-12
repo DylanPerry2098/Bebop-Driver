@@ -38,6 +38,10 @@ public class MusicPlayer : MonoBehaviour
         Store.ChangeSongPos -= OnChangeSongPos; //DEBUG
     }
 
+    /// <summary>
+    /// Initalizes the music player and starts playing the music.
+    /// </summary>
+    /// <param name="path"></param>
     private void StartMusicPlayer(string path)
     {
         //TODO: Make file path load audio clip as opposed to plugging it the audio souce inside inspector.
@@ -47,11 +51,18 @@ public class MusicPlayer : MonoBehaviour
        
     }
 
+    /// <summary>
+    /// Called when <see cref="SongManager"/> updates the game.
+    /// </summary>
     private void OnUpdateLevel()
     {
         UpdateSongPosition();
     }
 
+    /// <summary>
+    /// Updates the position of the song in ms and sends that information to <see cref="Metronome"/> via <see cref="Store"/>.
+    /// <br/>If the music stops playing, calls <see cref="EndMusic"/>.
+    /// </summary>
     private void UpdateSongPosition()
     {
         if (musicAs == null)
@@ -66,7 +77,7 @@ public class MusicPlayer : MonoBehaviour
             EndMusic();
         }
     }
-
+    
     public void EndSong()
     {
         if (hasEnded)
@@ -84,6 +95,9 @@ public class MusicPlayer : MonoBehaviour
 
     // Stop the music
     // Called when GameManager emits end level event (thru store)
+    /// <summary>
+    /// Lets <see cref="SongManager"/> know that the music has stopped through <see cref="Store.MusicEnded"/>
+    /// </summary>
     private void EndMusic()
     {
         if (hasEnded)
@@ -94,6 +108,9 @@ public class MusicPlayer : MonoBehaviour
         store.MusicEnded();
     }
 
+    /// <summary>
+    /// Stops the music when the game is paused.
+    /// </summary>
     private void OnPauseGame()
     {
         if (musicAs == null)
@@ -103,6 +120,9 @@ public class MusicPlayer : MonoBehaviour
         musicAs.Pause();
     }
 
+    /// <summary>
+    /// Resumes the music after the game is unpaused.
+    /// </summary>
     private void OnResumeGame()
     {
         if (musicAs == null)
@@ -112,11 +132,17 @@ public class MusicPlayer : MonoBehaviour
         musicAs.UnPause();
     }
 
+    /// <summary>
+    /// Makes the music inaudible when the player moves off-beat.
+    /// </summary>
     private void OnFailEvent()
     {
         musicAs.volume = 0.0f;
     }
 
+    /// <summary>
+    /// Resets the music's volume back to normal on the on-beat after the player's off-beat mistake.
+    /// </summary>
     private void OnActiveBeatEvent()
     {
         musicAs.volume = 1f;
