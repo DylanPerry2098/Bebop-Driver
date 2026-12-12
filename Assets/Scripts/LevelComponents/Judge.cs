@@ -11,11 +11,14 @@ public class Judge : MonoBehaviour
     
     private int lastScoredBeat = -1;
     private bool _canChangeLane = false;
+    private bool levelEnded;
 
     private void OnEnable()
     {
         Store.slideInputEvent += OnSlideInputEvent;
         Store.CanChangeLane += OnCanChangeLane;
+        Store.startLevel += OnStartLevel;
+        Store.endLevel += OnEndLevel;
     }
 
     private void OnSlideInputEvent(int input)
@@ -28,14 +31,29 @@ public class Judge : MonoBehaviour
         _canChangeLane = canChangeLane;
     }
 
+    private void OnStartLevel()
+    {
+        levelEnded = false;
+    }
+
+    private void OnEndLevel()
+    {
+        levelEnded = true;
+    }
+
     private void OnDisable()
     {
-        Store.slideInputEvent -= VerifyInput;
+        Store.slideInputEvent -= OnSlideInputEvent;
         Store.CanChangeLane -= OnCanChangeLane;
+        Store.startLevel -= OnStartLevel;
+        Store.endLevel -= OnEndLevel;
     }
     
     private void VerifyInput(int input)
     {
+        if (levelEnded)
+            return;
+
         int activeBeat = store.GetActiveBeat();
         
         if (activeBeat == -1)

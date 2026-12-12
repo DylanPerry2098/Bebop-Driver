@@ -672,7 +672,7 @@ MonoBehaviour:
 
     <color=#39FF14><b>FOLLOW THE MUSIC</b></color>
 
-    Follow the beat indicator and time your movements to the rhythm.
+    Watch the beat indicator and swerve in sync with each beat to stay on rhythm!
 
 
     <color=#39FF14><b>SCORE POINTS</b></color>
@@ -2323,7 +2323,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1028187299
 RectTransform:
   m_ObjectHideFlags: 0

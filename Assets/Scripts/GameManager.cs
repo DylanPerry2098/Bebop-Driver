@@ -8,8 +8,8 @@ public class GameManager : MonoBehaviour
     [Min(0f)]
     public float endScreenDelay = 2f;
 
-    public GameObject endScreen;
-    public TMP_Text endScreenText;
+    public GameObject winMenu;
+    public GameObject loseMenu;
     public TMP_Text obstaclesHitText;
     public MusicPlayer musicPlayer;
     [Min(0)]
@@ -34,8 +34,10 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        if (endScreen != null)
-            endScreen.SetActive(false);
+        if (winMenu != null)
+            winMenu.SetActive(false);
+        if (loseMenu != null)
+            loseMenu.SetActive(false);
 
         if (ScoreManager.instance != null && ScoreManager.instance.gameManager == null)
             ScoreManager.instance.gameManager = this;
@@ -110,15 +112,20 @@ public class GameManager : MonoBehaviour
         if (resultScreenShown)
             return;
 
-        if (endScreen == null || endScreenText == null)
+        GameObject resultMenu = won ? winMenu : loseMenu;
+        if (resultMenu == null)
         {
-            Debug.LogError("Assign the end screen and its text in the Inspector.", this);
+            Debug.LogError(won
+                ? "Assign the win menu in the Inspector."
+                : "Assign the lose menu in the Inspector.", this);
             return;
         }
 
         resultScreenShown = true;
-        endScreenText.text = won ? "YOU WIN!" : "YOU LOSE!";
-        endScreen.SetActive(true);
+        if (winMenu != null)
+            winMenu.SetActive(won);
+        if (loseMenu != null)
+            loseMenu.SetActive(!won);
         if (musicPlayer == null)
         {
             Debug.LogError("Assign the MusicPlayer in the Inspector.", this);

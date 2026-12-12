@@ -17,7 +17,7 @@ public class InputHandler : MonoBehaviour
 
     private void OnDisable()
     {
-        Store.updateLevel -= GetInput;
+        Store.updateLevel -= OnUpdateLevel;
         Store.validActiveBeatEvent -= OnValidBeatEvent;
     }
     
