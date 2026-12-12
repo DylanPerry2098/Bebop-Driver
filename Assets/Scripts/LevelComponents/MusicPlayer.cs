@@ -1,13 +1,16 @@
 using System;
 using System.Collections;
+using System.IO;
 using UnityEngine;
+using UnityEngine.Networking;
+using UnityEngine.Serialization;
 
 public class MusicPlayer : MonoBehaviour
 {
     // Variable for holding audio file with 
     [Header("Dependencies")]
     public Store store;
-    private AudioSource _musicAs;
+    public AudioSource musicAs;
     private bool hasEnded;
     private bool isPaused;
 
@@ -35,12 +38,12 @@ public class MusicPlayer : MonoBehaviour
         Store.ChangeSongPos -= OnChangeSongPos; //DEBUG
     }
 
-    private void StartMusicPlayer(AudioSource music)
+    private void StartMusicPlayer(string path)
     {
-        _musicAs = music;
+        //TODO: Make file path load audio clip as opposed to plugging it the audio souce inside inspector.
         hasEnded = false;
         isPaused = false;
-        _musicAs.Play();
+        musicAs.Play();
        
     }
 
@@ -51,14 +54,14 @@ public class MusicPlayer : MonoBehaviour
 
     private void UpdateSongPosition()
     {
-        if (_musicAs == null)
+        if (musicAs == null)
             return;
 
-        float songPosition = _musicAs.time * 1000f;
+        float songPosition = musicAs.time * 1000f;
         store.UpdateSongPosition(songPosition);
 
         // // Ends the level when the music stops playing
-        if (!isPaused && !_musicAs.isPlaying && !hasEnded)
+        if (!isPaused && !musicAs.isPlaying && !hasEnded)
         {
             EndMusic();
         }
@@ -69,13 +72,13 @@ public class MusicPlayer : MonoBehaviour
         if (hasEnded)
             return;
 
-        if (_musicAs == null)
+        if (musicAs == null)
         {
             Debug.LogError("Cannot end the song before music has started.", this);
             return;
         }
 
-        _musicAs.Stop();
+        musicAs.Stop();
         EndMusic();
     }
 
@@ -93,30 +96,30 @@ public class MusicPlayer : MonoBehaviour
 
     private void OnPauseGame()
     {
-        if (_musicAs == null)
+        if (musicAs == null)
             return;
 
         isPaused = true;
-        _musicAs.Pause();
+        musicAs.Pause();
     }
 
     private void OnResumeGame()
     {
-        if (_musicAs == null)
+        if (musicAs == null)
             return;
 
         isPaused = false;
-        _musicAs.UnPause();
+        musicAs.UnPause();
     }
 
     private void OnFailEvent()
     {
-        _musicAs.volume = 0.0f;
+        musicAs.volume = 0.0f;
     }
 
     private void OnActiveBeatEvent()
     {
-        _musicAs.volume = 1f;
+        musicAs.volume = 1f;
     }
 
     /// <summary>
@@ -126,6 +129,6 @@ public class MusicPlayer : MonoBehaviour
     private void OnChangeSongPos(int beat, int bpm)
     {
         float newSongTime = (60f / bpm) * beat;
-        _musicAs.time = newSongTime;
+        musicAs.time = newSongTime;
     }
 }

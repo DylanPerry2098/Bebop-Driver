@@ -21,7 +21,7 @@ public class Store : MonoBehaviour
     public static event Action<TextAsset> LoadJsonEvent;
     
         // MusicPlayer
-    public static event Action<AudioSource> startMusicPlayer;
+    public static event Action<String> startMusicPlayer;
     public static event Action musicEnded;
 
     // Metronome
@@ -67,19 +67,17 @@ public class Store : MonoBehaviour
     private Dictionary<int, int[]> _chart;
 
     private AudioSource musicAs;
-    private AudioClip songClip;
-    
+
     // <------ EVENT EMITTER FUNCTIONS ------>
     
     // Song Manager
     /// <summary>
     /// Initializes the <see cref="Composer"/>, <see cref="MusicPlayer"/>, and <see cref="Metronome"/>.
     /// </summary>
-    /// <param name="musicAs"></param>
-    public void StartLevel(AudioSource musicAs)
+    public void StartLevel()
     {
         startComposer?.Invoke(_chart);
-        startMusicPlayer?.Invoke(musicAs);
+        startMusicPlayer?.Invoke(path);
         startMetronome?.Invoke(bpm, duration, offset);
         
         startLevel?.Invoke();
