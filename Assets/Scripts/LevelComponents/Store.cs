@@ -44,6 +44,7 @@ public class Store : MonoBehaviour
     public static event Action pauseGame;
     public static event Action resumeGame;
     public static event Action<bool> CanChangeLane;
+    public static event Action CarCollision;
     
     // Debug
     public static event Action<int, int> ChangeSongPos;
@@ -205,6 +206,11 @@ public class Store : MonoBehaviour
     {
         _canChangeLane = canChangeLane;
         CanChangeLane?.Invoke(canChangeLane);
+    }
+
+    public void EmitCarCollision()
+    {
+        CarCollision?.Invoke();
     }
     
     // Debug

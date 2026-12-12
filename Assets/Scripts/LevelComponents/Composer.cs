@@ -44,19 +44,4 @@ public class Composer : MonoBehaviour
         // Debug.Log("Activating beat #" + activeBeat);
         store.SpawnNpcCars(_chart[activeBeat]);
     }
-
-    // private void ImportLevelData()
-    // {
-    //     JsonReader.LevelData levelData = jsonReader.ImportLevelData(jsonFile);
-    //     store.InitalizeMusicComponents(levelData);
-    //     _chart = levelData.chart;
-    // }
-
-    // What is the next button to press on which beat?
-    // Creates the level (???)
-
-    // Stop the level
-    // Called when GameManager emits end level event (thru store)
-
-
 }
