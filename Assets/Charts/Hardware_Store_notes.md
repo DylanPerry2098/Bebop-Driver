@@ -9,6 +9,7 @@
 ### Chorus
 - Key 94-107     - "I can't wait" part
 - Key 108-129    - "Open up that door" part
+- Key 210 -      - "I can't wait" part
 
 ## Fill In
 - Key 101-109

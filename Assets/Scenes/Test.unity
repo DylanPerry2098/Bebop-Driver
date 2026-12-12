@@ -1313,7 +1313,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SongManager
   store: {fileID: 2085356774}
   jsonFile: {fileID: 4900000, guid: 4c7e05a65d0d4b1b808ce0dc7c57cc39, type: 3}
-  beatStartPosition: 134
+  beatStartPosition: -1
 --- !u!114 &2085356774
 MonoBehaviour:
   m_ObjectHideFlags: 0
