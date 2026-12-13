@@ -502,6 +502,7 @@ Transform:
   - {fileID: 478419151}
   - {fileID: 2110539380}
   - {fileID: 412947487}
+  - {fileID: 1440544958}
   m_Father: {fileID: 1499687564}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &784741150
@@ -797,6 +798,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1440544957
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1440544958}
+  - component: {fileID: 1440544959}
+  m_Layer: 0
+  m_Name: StreakUi
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1440544958
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1440544957}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 7.59, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 668075351}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1440544959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1440544957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3f96049a585aa8468a19168e26e2cac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StreakUi
+  currentStreakText: {fileID: 0}
+  maxStreakText: {fileID: 0}
 --- !u!1 &1458003249 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8849150513877462934, guid: 884ecf410c8c845429f7bbcb79312a8b, type: 3}
@@ -836,6 +883,7 @@ Transform:
   - {fileID: 1740521608}
   - {fileID: 349228335}
   - {fileID: 1831683231}
+  - {fileID: 2145685387}
   - {fileID: 668075351}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1313,7 +1361,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SongManager
   store: {fileID: 2085356774}
   jsonFile: {fileID: 4900000, guid: 4c7e05a65d0d4b1b808ce0dc7c57cc39, type: 3}
-  beatStartPosition: 200
+  beatStartPosition: -1
 --- !u!114 &2085356774
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1400,6 +1448,51 @@ MonoBehaviour:
   endIndicatorRight: {fileID: 784741152}
   lightOn: {fileID: 21300000, guid: 976e76b0d873fe4449ae34e9aac18bdb, type: 3}
   lightOff: {fileID: 21300000, guid: 04aff3b30d1aad04d8a600584799b9ce, type: 3}
+--- !u!1 &2145685386
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2145685387}
+  - component: {fileID: 2145685388}
+  m_Layer: 0
+  m_Name: Streak
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2145685387
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2145685386}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 7.59, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1499687564}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2145685388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2145685386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b73502aeb35bdc4ebad5117fbe8dab3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Streak
+  store: {fileID: 2085356774}
 --- !u!1001 &2102791007590084231
 PrefabInstance:
   m_ObjectHideFlags: 0

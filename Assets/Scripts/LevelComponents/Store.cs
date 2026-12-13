@@ -45,6 +45,7 @@ public class Store : MonoBehaviour
     public static event Action resumeGame;
     public static event Action<bool> CanChangeLane;
     public static event Action CarCollision;
+    public static event Action<int, int> SetStreak;
     
     // Debug
     public static event Action<int, int> ChangeSongPos;
@@ -67,7 +68,9 @@ public class Store : MonoBehaviour
     private float offset;
     private Dictionary<int, int[]> _chart;
 
-    // Streak Info
+    // Streak Info (Might be good to put this in a different class, but idk)
+    private int maxStreak = 0;
+    private int currentStreak = 0;
     
     // <------ EVENT EMITTER FUNCTIONS ------>
     
@@ -213,14 +216,9 @@ public class Store : MonoBehaviour
         CarCollision?.Invoke();
     }
 
-    public void IncrementStreak()
+    public void EmitSetStreak(int currentStreak, int maxStreak)
     {
-        
-    }
-
-    public void ResetStreak()
-    {
-        
+        SetStreak?.Invoke(currentStreak, maxStreak);
     }
     
     // Debug
