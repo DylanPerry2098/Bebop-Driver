@@ -2,8 +2,10 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
+/// <summary>
 /// Determines if the player's input is valid given the active beat, and the ability to change to the desired lane.
-/// Calls Store.EmitSuccess if all tests pass, and Store.EmitFail if not.
+/// <br/><br/> Calls <see cref="Store.EmitSuccess"/> if all tests pass, and <see cref="Store.EmitFail"/> if not.
+/// </summary>
 public class Judge : MonoBehaviour
 {
     [Header("Dependencies")]
@@ -21,16 +23,24 @@ public class Judge : MonoBehaviour
         Store.endLevel += OnEndLevel;
     }
 
+    /// <summary>
+    /// Recieves the player's input to be validated.
+    /// </summary>
+    /// <param name="input">The player's input. Negative for left and positive for right.</param>
     private void OnSlideInputEvent(int input)
     {
         VerifyInput(input);
     }
 
+    /// <summary>
+    /// Updates the car's ability to change lanes in relation to the input. The event chain happens during <see cref="VerifyInput"/>
+    /// </summary>
+    /// <param name="canChangeLane">A bool for if the player can change lanes with the given input.</param>
     private void OnCanChangeLane(bool canChangeLane)
     {
         _canChangeLane = canChangeLane;
     }
-
+    
     private void OnStartLevel()
     {
         levelEnded = false;
@@ -49,6 +59,10 @@ public class Judge : MonoBehaviour
         Store.endLevel -= OnEndLevel;
     }
     
+    /// <summary>
+    /// Determines if the player's input has occurred on or off the active beat and emits events for both scenarios.
+    /// </summary>
+    /// <param name="input">The player's input. Negative for left and positive for right.</param>
     private void VerifyInput(int input)
     {
         if (levelEnded)
@@ -71,29 +85,5 @@ public class Judge : MonoBehaviour
         lastScoredBeat = activeBeat;
         store.EmitSuccess();
     }
-
-    // Waits for next input
-    // Checks if the beat is active
-    // If beat is not active -> fail
-    // If beat is active -> succeed
-
-    // IGNORE LOGIC DOWN BELOW
-
-    // Asks composer (in store) for next input
-    // One button, one beat position
-
-    // Wait for event from player input (in store) // Emits two events: fail or succeed
-    // Compare button press to required press
-    // If no match -> fail
-    // If match, ask metronome (in store) for active beat
-    // If active beat is closed (-1) -> fail
-    // If active beat is open but different from composer beat -> fail
-    // If active beat window closes on the recorded beat -> fail
-    // Final: Same button on same beat -->> succeed
-    // Go back to ask composer (in store) for next input
-
-    // Stop the level
-    // Called when SongManager emits end level signal
-    // Stops judging player input and beat
 
 }

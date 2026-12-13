@@ -2,6 +2,9 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// Detects when the player has done an input.
+/// </summary>
 public class InputHandler : MonoBehaviour
 {
     [Header("Dependencies")]
@@ -26,6 +29,9 @@ public class InputHandler : MonoBehaviour
         GetInput();
     }
 
+    /// <summary>
+    /// Checks if the player is trying to move left or right.
+    /// </summary>
     public void GetInput()
     {
         if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow))

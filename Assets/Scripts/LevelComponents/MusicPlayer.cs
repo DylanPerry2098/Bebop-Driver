@@ -5,6 +5,11 @@ using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.Serialization;
 
+/// <summary>
+/// Plays the music for the level.
+/// <br/> If the game is paused, then the music is also paused. If the music stops, the level ends starting from here.
+/// <br/> Contains song position data for <see cref="Metronome"/>.
+/// </summary>
 public class MusicPlayer : MonoBehaviour
 {
     // Variable for holding audio file with 

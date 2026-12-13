@@ -5,7 +5,9 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
-// Writes a document saying which buttons must be pressed at which time
+/// <summary>
+/// Fills the level with cars according to the level chart.
+/// </summary>
 public class Composer : MonoBehaviour
 {
     [Header("Dependencies")]
@@ -25,11 +27,18 @@ public class Composer : MonoBehaviour
         Store.validActiveBeatEvent -= OnValidActiveBeatEvent;
     }
 
+    /// <summary>
+    /// Initalizes <see cref="_chart"/> to the imported chart.
+    /// </summary>
+    /// <param name="chart"></param>
     private void StartComposer(Dictionary<int, int[]> chart)
     {
         _chart = chart;
     }
 
+    /// <summary>
+    /// Spawns cars on the road every beat if there are cars to be placed.
+    /// </summary>
     private void OnValidActiveBeatEvent()
     {
         int activeBeat = store.GetActiveBeat();

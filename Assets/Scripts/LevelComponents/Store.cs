@@ -67,10 +67,6 @@ public class Store : MonoBehaviour
     private int duration;
     private float offset;
     private Dictionary<int, int[]> _chart;
-
-    // Streak Info (Might be good to put this in a different class, but idk)
-    private int maxStreak = 0;
-    private int currentStreak = 0;
     
     // <------ EVENT EMITTER FUNCTIONS ------>
     

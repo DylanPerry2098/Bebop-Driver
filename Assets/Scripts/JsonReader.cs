@@ -17,6 +17,9 @@ public class JsonReader: MonoBehaviour
         public int[] value;
     }
     
+    /// <summary>
+    /// The metadata for the song and the level chart.
+    /// </summary>
     [System.Serializable]
     public struct LevelData
     {
@@ -29,6 +32,9 @@ public class JsonReader: MonoBehaviour
         public List<KeyValuePair> chartList;
         [NonSerialized, HideInInspector] public Dictionary<int, int[]> chart;
 
+        /// <summary>
+        /// Converts the deserialized <see cref="chartList"/> into a <see cref="Dictionary{TKey,TValue}"/> called <see cref="chart"/>.
+        /// </summary>
         public void initalizeChart()
         {
             chart = new Dictionary<int, int[]>();
@@ -49,6 +55,10 @@ public class JsonReader: MonoBehaviour
         Store.LoadJsonEvent -= ImportLevelData;
     }
 
+    /// <summary>
+    /// Imports and initalizes the level data though the <see cref="LevelData"/> struct.
+    /// </summary>
+    /// <param name="jsonText">The JSON file containing the level data</param>
     private void ImportLevelData(TextAsset jsonText)
     {
         LevelData levelData = new LevelData();
