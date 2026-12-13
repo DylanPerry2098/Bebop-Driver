@@ -38,8 +38,8 @@ public class Composer : MonoBehaviour
         {
             // int[][] randomCars = new int[4][] { new int[3] { 1, 0, 0 } , new int[3] {0, 1, 0}, new int[3] {0, 0, 1}, new int[3] {0, 0, 0}};
             // store.SpawnNpcCars(randomCars[Random.Range(0, randomCars.Length)]); 
-            int[] playerKiller = new int[3] { 1, 1, 1 }; // Spawns wall of cars when charting ends
-            store.SpawnNpcCars(playerKiller);
+            // int[] playerKiller = new int[3] { 1, 1, 1 }; // Spawns wall of cars when charting ends
+            // store.SpawnNpcCars(playerKiller);
             return;
         }
         // Debug.Log("Activating beat #" + activeBeat);

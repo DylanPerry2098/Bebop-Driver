@@ -67,8 +67,8 @@ public class Store : MonoBehaviour
     private float offset;
     private Dictionary<int, int[]> _chart;
 
-    private AudioSource musicAs;
-
+    // Streak Info
+    
     // <------ EVENT EMITTER FUNCTIONS ------>
     
     // Song Manager
@@ -211,6 +211,16 @@ public class Store : MonoBehaviour
     public void EmitCarCollision()
     {
         CarCollision?.Invoke();
+    }
+
+    public void IncrementStreak()
+    {
+        
+    }
+
+    public void ResetStreak()
+    {
+        
     }
     
     // Debug
