@@ -21,7 +21,7 @@ public class Store : MonoBehaviour
     public static event Action<TextAsset> LoadJsonEvent;
     
         // MusicPlayer
-    public static event Action<AudioSource> startMusicPlayer;
+    public static event Action<String> startMusicPlayer;
     public static event Action musicEnded;
 
     // Metronome
@@ -44,6 +44,8 @@ public class Store : MonoBehaviour
     public static event Action pauseGame;
     public static event Action resumeGame;
     public static event Action<bool> CanChangeLane;
+    public static event Action CarCollision;
+    public static event Action<int, int> SetStreak;
     
     // Debug
     public static event Action<int, int> ChangeSongPos;
@@ -66,8 +68,9 @@ public class Store : MonoBehaviour
     private float offset;
     private Dictionary<int, int[]> _chart;
 
-    private AudioSource musicAs;
-    private AudioClip songClip;
+    // Streak Info (Might be good to put this in a different class, but idk)
+    private int maxStreak = 0;
+    private int currentStreak = 0;
     
     // <------ EVENT EMITTER FUNCTIONS ------>
     
@@ -75,11 +78,10 @@ public class Store : MonoBehaviour
     /// <summary>
     /// Initializes the <see cref="Composer"/>, <see cref="MusicPlayer"/>, and <see cref="Metronome"/>.
     /// </summary>
-    /// <param name="musicAs"></param>
-    public void StartLevel(AudioSource musicAs)
+    public void StartLevel()
     {
         startComposer?.Invoke(_chart);
-        startMusicPlayer?.Invoke(musicAs);
+        startMusicPlayer?.Invoke(path);
         startMetronome?.Invoke(bpm, duration, offset);
         
         startLevel?.Invoke();
@@ -207,6 +209,16 @@ public class Store : MonoBehaviour
     {
         _canChangeLane = canChangeLane;
         CanChangeLane?.Invoke(canChangeLane);
+    }
+
+    public void EmitCarCollision()
+    {
+        CarCollision?.Invoke();
+    }
+
+    public void EmitSetStreak(int currentStreak, int maxStreak)
+    {
+        SetStreak?.Invoke(currentStreak, maxStreak);
     }
     
     // Debug

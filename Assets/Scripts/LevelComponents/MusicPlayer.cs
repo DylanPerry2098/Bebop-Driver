@@ -1,13 +1,16 @@
 using System;
 using System.Collections;
+using System.IO;
 using UnityEngine;
+using UnityEngine.Networking;
+using UnityEngine.Serialization;
 
 public class MusicPlayer : MonoBehaviour
 {
     // Variable for holding audio file with 
     [Header("Dependencies")]
     public Store store;
-    private AudioSource _musicAs;
+    public AudioSource musicAs;
     private bool hasEnded;
     private bool isPaused;
 
@@ -35,52 +38,66 @@ public class MusicPlayer : MonoBehaviour
         Store.ChangeSongPos -= OnChangeSongPos; //DEBUG
     }
 
-    private void StartMusicPlayer(AudioSource music)
+    /// <summary>
+    /// Initalizes the music player and starts playing the music.
+    /// </summary>
+    /// <param name="path"></param>
+    private void StartMusicPlayer(string path)
     {
-        _musicAs = music;
+        //TODO: Make file path load audio clip as opposed to plugging it the audio souce inside inspector.
         hasEnded = false;
         isPaused = false;
-        _musicAs.Play();
+        musicAs.Play();
        
     }
 
+    /// <summary>
+    /// Called when <see cref="SongManager"/> updates the game.
+    /// </summary>
     private void OnUpdateLevel()
     {
         UpdateSongPosition();
     }
 
+    /// <summary>
+    /// Updates the position of the song in ms and sends that information to <see cref="Metronome"/> via <see cref="Store"/>.
+    /// <br/>If the music stops playing, calls <see cref="EndMusic"/>.
+    /// </summary>
     private void UpdateSongPosition()
     {
-        if (_musicAs == null)
+        if (musicAs == null)
             return;
 
-        float songPosition = _musicAs.time * 1000f;
+        float songPosition = musicAs.time * 1000f;
         store.UpdateSongPosition(songPosition);
 
         // // Ends the level when the music stops playing
-        if (!isPaused && !_musicAs.isPlaying && !hasEnded)
+        if (!isPaused && !musicAs.isPlaying && !hasEnded)
         {
             EndMusic();
         }
     }
-
+    
     public void EndSong()
     {
         if (hasEnded)
             return;
 
-        if (_musicAs == null)
+        if (musicAs == null)
         {
             Debug.LogError("Cannot end the song before music has started.", this);
             return;
         }
 
-        _musicAs.Stop();
+        musicAs.Stop();
         EndMusic();
     }
 
     // Stop the music
     // Called when GameManager emits end level event (thru store)
+    /// <summary>
+    /// Lets <see cref="SongManager"/> know that the music has stopped through <see cref="Store.MusicEnded"/>
+    /// </summary>
     private void EndMusic()
     {
         if (hasEnded)
@@ -91,32 +108,44 @@ public class MusicPlayer : MonoBehaviour
         store.MusicEnded();
     }
 
+    /// <summary>
+    /// Stops the music when the game is paused.
+    /// </summary>
     private void OnPauseGame()
     {
-        if (_musicAs == null)
+        if (musicAs == null)
             return;
 
         isPaused = true;
-        _musicAs.Pause();
+        musicAs.Pause();
     }
 
+    /// <summary>
+    /// Resumes the music after the game is unpaused.
+    /// </summary>
     private void OnResumeGame()
     {
-        if (_musicAs == null)
+        if (musicAs == null)
             return;
 
         isPaused = false;
-        _musicAs.UnPause();
+        musicAs.UnPause();
     }
 
+    /// <summary>
+    /// Makes the music inaudible when the player moves off-beat.
+    /// </summary>
     private void OnFailEvent()
     {
-        _musicAs.volume = 0.0f;
+        musicAs.volume = 0.0f;
     }
 
+    /// <summary>
+    /// Resets the music's volume back to normal on the on-beat after the player's off-beat mistake.
+    /// </summary>
     private void OnActiveBeatEvent()
     {
-        _musicAs.volume = 1f;
+        musicAs.volume = 1f;
     }
 
     /// <summary>
@@ -126,6 +155,6 @@ public class MusicPlayer : MonoBehaviour
     private void OnChangeSongPos(int beat, int bpm)
     {
         float newSongTime = (60f / bpm) * beat;
-        _musicAs.time = newSongTime;
+        musicAs.time = newSongTime;
     }
 }

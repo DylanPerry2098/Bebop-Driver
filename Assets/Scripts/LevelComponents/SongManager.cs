@@ -10,7 +10,6 @@ public class SongManager : MonoBehaviour
 {
     [Header("Dependencies")]
     public Store store;
-    public AudioSource musicAs;
     [Header("Json")]
     public TextAsset jsonFile;
 
@@ -38,7 +37,7 @@ public class SongManager : MonoBehaviour
         // Give bpm to metronome (thru store)
         // Give level data to composer (thru store)
         store.LoadJsonFile(jsonFile);
-        store.StartLevel(musicAs);
+        store.StartLevel();
 
         if (beatStartPosition > 0)
         {

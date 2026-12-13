@@ -3,29 +3,49 @@ using UnityEngine;
 
 public class CarSfx : MonoBehaviour
 {
-    [Header("Dependencies")] public AudioSource sfxAs;
+    [Header("Dependencies")] 
+    public AudioSource sfxAs;
 
+    [Header("Clips")] 
+    public AudioClip hitSfx;
+    public AudioClip offbeatSfx;
+    
     private void OnEnable()
     {
+        Store.startLevel += OnStartLevel;
         Store.successEvent += OnSuccessEvent;
+        Store.failEvent += OnFailEvent;
+        Store.CarCollision += OnCarCollision;
         Store.startLevel += OnStartLevel;
     }
-
+    
     private void OnDisable()
     {
+        Store.startLevel -= OnStartLevel;
         Store.successEvent -= OnSuccessEvent;
+        Store.failEvent -= OnFailEvent;
+        Store.CarCollision -= OnCarCollision;
         Store.startLevel -= OnStartLevel;
     }
 
     private void OnStartLevel()
     {
-        sfxAs.clip.LoadAudioData();
+        hitSfx.LoadAudioData();
+        offbeatSfx.LoadAudioData();
     }
 
     private void OnSuccessEvent()
     {
         // sfxAs.time = 0.2f;
-        Debug.Log("SFX Play");
-        sfxAs.PlayOneShot(sfxAs.clip);
+    }
+    
+    private void OnFailEvent()
+    {
+        sfxAs.PlayOneShot(offbeatSfx);
+    }
+    
+    private void OnCarCollision()
+    {
+        sfxAs.PlayOneShot(hitSfx);
     }
 }

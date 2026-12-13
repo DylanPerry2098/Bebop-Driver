@@ -3,12 +3,17 @@ using UnityEngine;
 
 public class ObstacleBehavior : MonoBehaviour
 {
-    public Store store;
+    private Store store;
     [Header("Movement")]
     public float speed = 10f;
     public float travelDistance = 50f;
 
     private float distanceTravelled;
+
+    private void Start()
+    {
+        store = GameObject.FindGameObjectWithTag("RhythmLogic").GetComponent<Store>();
+    }
 
     private void OnEnable()
     {
@@ -45,6 +50,7 @@ public class ObstacleBehavior : MonoBehaviour
         {
             Debug.Log("Player hit an obstacle!");
             Debug.Log(ScoreManager.instance);
+            store.EmitCarCollision();
             ScoreManager.instance.DecreaseScore();
         }
     }
